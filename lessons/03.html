@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f2ec"><title>3회차 · 실제 기획 및 개발 설계</title>
+<link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script></head>
+<body class="course-lesson"><a class="skip" href="#main">본문으로</a>
+<header class="site-nav"><a class="brand" href="../index.html">AI 실무 프로젝트</a><nav aria-label="상단 메뉴"><a href="../index.html">강의 홈</a><a href="#lesson-outline">목차</a></nav></header>
+<main id="main"><section class="lesson-intro" aria-labelledby="lesson-title"><div class="wrap hero-grid">
+<div><p class="eyebrow">제3회차</p><h1 id="lesson-title">실제 기획과<br>개발 설계</h1><p class="hero-copy">글눈의 초기 기획 사례를 바탕으로 아이디어를 요구사항으로 구체화하고, 설계·구현·검증을 거쳐 실용화하는 과정을 살펴봅니다.</p><div class="actions"><a class="button" href="#part-1">강의 시작하기</a></div></div>
+<figure class="course-flow"><figcaption>3회차 강의 흐름</figcaption><ol><li><strong>문제와 범위 확정</strong><span>아이디어 논의 · 조사 · MVP</span></li><li><strong>설계와 작업 전달</strong><span>사용자 흐름 · API · 화면 · 작업 트래커</span></li><li><strong>검증과 실용화</strong><span>실제 실행 · 회귀 검증 · 배포와 개선</span></li></ol></figure>
+</div></section><div class="wrap reading">
+<aside class="outline" id="lesson-outline"><nav aria-label="3회차 목차"><h2>3회차 목차</h2><a href="#curriculum">전체 커리큘럼</a><a href="#part-1">프로젝트 제작 방식</a><a href="#part-2">아이디어와 범위</a><a href="#part-3">조사와 기능 확정</a><a href="#part-4">개발 전 설계</a><a href="#part-5">UI/UX와 승인</a><a href="#part-6">작업 트래커·Codex</a><a href="#part-7">결과 검토와 개선</a><a href="#part-8">QA와 실용화</a><a href="#summary-1">강사 실제 시연 순서</a><a href="#summary-2">최종 확인 — 수강생이 가져갈 개발 방법</a><a href="#summary-3">다음 회차 연결</a></nav></aside>
+<article class="lesson"><section class="unit intro"><h2>학습 목표</h2><p>글눈의 초기 기획 사례를 바탕으로 아이디어를 요구사항으로 구체화하고, 설계·구현·검증을 거쳐 실용화하는 과정을 살펴봅니다.</p></section>
+<section class="unit" id="curriculum"><h2>전체 커리큘럼에서의 위치</h2><table>
+<thead>
+<tr>
+<th>회차</th>
+<th>주제</th>
+<th>핵심</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1회차</td>
+<td>AI 활용 개발 및 개발 기초</td>
+<td>개발 구조와 기술 선택</td>
+</tr>
+<tr>
+<td>2회차</td>
+<td>AI 모델 탐색·학습·활용</td>
+<td>모델 확보 및 실제 추론 기능 구현</td>
+</tr>
+<tr>
+<td>3회차</td>
+<td>실제 기획 및 개발 설계</td>
+<td>아이디어를 실행 가능한 개발 명세로 바꾸고 구현을 관리하는 방법</td>
+</tr>
+<tr>
+<td>4회차</td>
+<td>AI 개발 고도화 및 자동화</td>
+<td>MCP·Skills·GitHub 연동 및 개발 품질 개선</td>
+</tr>
+</tbody></table>
+</section>
+<section class="unit" id="part-1"><h2>주호가 실제로 사용하는 프로젝트 제작 방식</h2><h3>1-1. 전체 개발 과정 시연</h3>
+<p>실제 사용 중인 템플릿: <strong>진행양식</strong></p>
+<figure class="diagram mermaid-figure">
+<figcaption>전체 개발 과정 시연</figcaption>
+<div class="mermaid-scroll" tabindex="0" role="region" aria-label="전체 개발 과정 시연 다이어그램">
+<img src="../assets/diagrams/diagram-3-1.svg" alt="전체 개발 과정 시연 다이어그램" width="407" height="1437" loading="lazy" decoding="async">
+</div>
+<div class="mermaid-controls"><a href="../assets/diagrams/diagram-3-1.svg" target="_blank" rel="noopener">다이어그램 크게 보기 ↗</a></div>
+<details><summary>Notion Mermaid 원문</summary><pre><code class="language-mermaid">flowchart TB
+ A["아이디어 발생"] --&gt; B["ChatGPT와 문제·기능 논의"]
+ B --&gt; C["Notion에 초기 기획 반영"]
+ C --&gt; D["시장·기술 조사"]
+ D --&gt; E["ChatGPT와 조사 결과 검토"]
+ E --&gt; F["MVP·기능 명세 확정"]
+ F --&gt; G["사용자 흐름·기술 설계·디자인"]
+ G --&gt; H{"내가 최종 승인"}
+ H -- "수정 필요" --&gt; E
+ H -- "승인" --&gt; I["Codex 개발 전달"]
+ I --&gt; J["작업별 구현"]
+ J --&gt; K["실행·결과 검토·수정"]
+ K --&gt; L{"인수 조건 충족?"}
+ L -- "아니오" --&gt; J
+ L -- "예" --&gt; M["QA·배포·실제 사용"]
+ M --&gt; N["피드백 기반 개선"]
+ N --&gt; B</code></pre></details>
+</figure><h3>1-2. 도구별 역할 구분</h3>
+<table>
+<thead>
+<tr>
+<th>도구</th>
+<th>담당하는 업무</th>
+<th>내가 해야 할 일</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ChatGPT</td>
+<td>아이디어 구체화, 대안 비교, 기획서 작성, 설계 검토</td>
+<td>질문하고 판단하며 중요한 결정 승인</td>
+</tr>
+<tr>
+<td>Notion</td>
+<td>승인된 기획, 명세, 의사결정, 작업 상태 관리</td>
+<td>확정된 내용과 미확정 항목 구분</td>
+</tr>
+<tr>
+<td>Codex</td>
+<td>코드 분석, 구현, 테스트, 디버깅, 전문 도구 실행</td>
+<td>변경 범위 지정, 실제 결과 검증</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>소스 코드와 버전 이력 관리</td>
+<td>작업 단위 변경 확인, 안전한 이전 버전 확보</td>
+</tr>
+<tr>
+<td>전문 도구</td>
+<td>조사·설계·UI 검수 등 특정 작업</td>
+<td>필요성에 따라 사용 여부 결정</td>
+</tr>
+</tbody></table>
+<aside class="note">핵심은 AI 여러 개를 무조건 사용하는 것이 아니다. 기획의 기준은 Notion에 두고, 실행은 Codex에 맡기되 최종 의사결정과 성공 여부 판단은 사람이 하는 것이다.</aside>
+
+
+<h3>1-3. 작은 도구와 큰 프로젝트는 진행 방식이 다르다</h3>
+<table>
+<thead>
+<tr>
+<th>대상</th>
+<th>필요한 문서와 과정</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>엑셀 파일을 변환하는 개인 스크립트</td>
+<td>입력·출력 예시, 동작 규칙, 실행 방법, 테스트</td>
+</tr>
+<tr>
+<td>모델 추론 연구 데모</td>
+<td>모델 성능 기준, 데이터 관리, 기본 UI 흐름</td>
+</tr>
+<tr>
+<td>여러 사용자가 쓰는 웹 서비스</td>
+<td>기획, 기능 범위, 화면·API·데이터 설계, 배포 및 운영</td>
+</tr>
+<tr>
+<td>복잡한 플랫폼</td>
+<td>상세한 작업 분리, 변경 관리, QA, 운영 지표</td>
+</tr>
+</tbody></table>
+<p>진행양식의 작업을 전부 하는 것이 목적이 아니다. 실제로 작은 도구에는 시장조사, ERD, 디자인 시스템, 회원가입 등이 불필요할 수 있다. 필요한 단계만 선택하며 생략 이유를 기록한다.</p>
+</section>
+<section class="unit" id="part-2"><h2>아이디어를 논의하고 개발 범위를 정하는 방법</h2><h3>2-1. 실제 사례 — 글눈의 초기 아이디어 논의</h3>
+<p>실제 진행 중인 문해력 훈련 프로젝트: <strong>글눈</strong></p>
+<p>강의에서 초기 대화가 어떻게 기획으로 바뀌었는지 아래 두 문서를 열어 시연한다.</p>
+<ul>
+<li><strong>초기 아이디어 논의 (GPT)</strong></li>
+<li><strong>초기 기획서 초안 작성 (GPT → Notion)</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>실제 글눈 기획에서 정리한 내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>해결하고 싶은 문제</td>
+<td>글을 읽고 나서 핵심을 파악하거나 자기 말로 설명하기 어려운 경험</td>
+</tr>
+<tr>
+<td>서비스 방향</td>
+<td>흥미로운 짧은 글을 선택하고 핵심·근거·요약·문장 줄이기 등을 연습</td>
+</tr>
+<tr>
+<td>사용자 가설</td>
+<td>대학생·20대 초반 등 해당 경험이 있는 사람부터 검증</td>
+</tr>
+<tr>
+<td>이용 흐름</td>
+<td>관심 주제 선택 → 읽기 → 미션 → 피드백 → 다음 글</td>
+</tr>
+<tr>
+<td>확인할 가설</td>
+<td>관심 소재가 첫 읽기를 만들고, 피드백이 다음 훈련으로 이어지는가</td>
+</tr>
+<tr>
+<td>미확정 사항</td>
+<td>초기 타깃, 적정 지문 길이, 가격, 구체적인 MVP 범위</td>
+</tr>
+</tbody></table>
+<p>실제 문서에서는 결정한 방향과 추가 검증이 필요한 가설이 구분되어 있다. 위 내용은 초기 기획 및 가설이지 출시된 제품의 실제 성과가 아니다.</p>
+<h3>2-2. AI에게 처음부터 개발을 맡기지 않는 이유</h3>
+<table>
+<thead>
+<tr>
+<th>처음 던지는 요청</th>
+<th>문제</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AI로 문해력 앱 만들어줘</td>
+<td>사용자, 기능, 피드백 기준, 화면 구조가 모두 미정</td>
+</tr>
+<tr>
+<td>음성 인식 서비스 만들어줘</td>
+<td>음성을 텍스트로 바꾸는지, 화자를 구별하는지, 소리를 분류하는지 미정</td>
+</tr>
+<tr>
+<td>Excel 분석 프로그램 만들어줘</td>
+<td>원본 형식, 목적, 처리 규칙, 결과물 형식이 미정</td>
+</tr>
+</tbody></table>
+<p>처음부터 구현을 시키면 AI가 비어 있는 요구사항을 추정해서 결정하고, 이후 사람이 의도에 맞게 되돌리는 과정에서 개발 비용이 증가한다.</p>
+<h3>2-3. 아이디어 논의 프롬프트</h3>
+<aside class="prompt"><b>업무 요청·문서 예시</b><p>내가 만들고 싶은 것은 [아이디어]야.</p>
+<p>아직 개발하지 말고 먼저 나와 기획을 논의해.
+이 아이디어를 무조건 긍정하지 말고 다음을 비판적으로 검토해.</p>
+<ul>
+<li>누가 사용하는가?</li>
+<li>실제로 어떤 문제를 해결하는가?</li>
+<li>이미 존재하는 해결 방법은 무엇인가?</li>
+<li>AI 기능이 꼭 필요한 부분과 일반 코드로 해결할 수 있는 부분은?</li>
+<li>가장 작게 만들면 어떤 기능만 필요한가?</li>
+<li>내가 결정해야 하는 사항은 무엇인가?</li>
+</ul>
+<p>질문을 통해 생각을 구체화하고 내가 승인한 내용과
+추가 확인이 필요한 가설을 나누어 Notion에 정리해.</p>
+</aside>
+
+
+<h3>2-4. 프로젝트 개요를 정리하는 양식</h3>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>작성할 내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>프로젝트 이름</td>
+<td>식별 가능한 이름</td>
+</tr>
+<tr>
+<td>한 줄 소개</td>
+<td>누구의 어떤 작업을 어떻게 해결하는가</td>
+</tr>
+<tr>
+<td>대상</td>
+<td>실제 사용자가 누구인가</td>
+</tr>
+<tr>
+<td>입력</td>
+<td>이미지, 음성, 엑셀, 텍스트, 사용자 동작 등</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>예측 결과, 리포트, 정리된 파일, 화면, 자동 수행 결과 등</td>
+</tr>
+<tr>
+<td>성공 조건</td>
+<td>사용자가 어떤 일을 할 수 있어야 하는가</td>
+</tr>
+<tr>
+<td>제약 조건</td>
+<td>비용, 기기, 데이터 권한, 인터넷 환경</td>
+</tr>
+<tr>
+<td>아직 확인할 사항</td>
+<td>가설, 미확정 요구조건</td>
+</tr>
+</tbody></table>
+<p>시장조사가 필요 없는 개인 연구용 프로그램도 이 정도는 작성한다. 입력과 출력이 분명해야 AI에게 올바르게 개발을 맡길 수 있다.</p>
+</section>
+<section class="unit" id="part-3"><h2>조사하고 개발할 기능 확정하기</h2><h3>3-1. 실제 조사 흐름</h3>
+<figure class="diagram mermaid-figure">
+<figcaption>실제 조사 흐름</figcaption>
+<div class="mermaid-scroll" tabindex="0" role="region" aria-label="실제 조사 흐름 다이어그램">
+<img src="../assets/diagrams/diagram-3-2.svg" alt="실제 조사 흐름 다이어그램" width="245" height="570" loading="lazy" decoding="async">
+</div>
+<div class="mermaid-controls"><a href="../assets/diagrams/diagram-3-2.svg" target="_blank" rel="noopener">다이어그램 크게 보기 ↗</a></div>
+<details><summary>Notion Mermaid 원문</summary><pre><code class="language-mermaid">flowchart LR
+ A["초기 기획서"] --&gt; B["GPT: 조사 방향·질문 작성"]
+ B --&gt; C["Codex + 조사 도구"]
+ C --&gt; D["출처·근거·제약 정리"]
+ D --&gt; E["ChatGPT와 결과 검토"]
+ E --&gt; F["기획 수정 및 내가 승인"]
+ F --&gt; G["Notion 기록"]</code></pre></details>
+</figure><table>
+<thead>
+<tr>
+<th>조사 유형</th>
+<th>실제로 알아볼 내용</th>
+<th>결과물</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>사용자·시장 조사</td>
+<td>사람들이 기존 서비스에서 불편하게 느끼는 것</td>
+<td>문제와 개선 후보</td>
+</tr>
+<tr>
+<td>경쟁 서비스 조사</td>
+<td>기존 제품의 기능, 사용자 흐름, 평가</td>
+<td>비교표와 차별화 가설</td>
+</tr>
+<tr>
+<td>기술 조사</td>
+<td>사용 가능한 모델·API·라이브러리</td>
+<td>기술 후보와 제약</td>
+</tr>
+<tr>
+<td>데이터 조사</td>
+<td>공개 데이터셋, 수집 가능성, 이용 허락</td>
+<td>확보 가능한 데이터와 사용 범위</td>
+</tr>
+<tr>
+<td>비용 조사</td>
+<td>서버·외부 API·저장소 비용 구조</td>
+<td>실제 운영 가능성 판단</td>
+</tr>
+</tbody></table>
+<p>주호의 진행양식에서는 GPT로 조사 질문을 만들고 Codex의 Last30Days 같은 도구를 이용해 최근 반응을 조사한 뒤 GPT에서 결과를 재검토한다. 사용할 이유가 있을 때만 조사 도구를 쓰며, 확인된 출처와 AI가 제안한 가설을 구별한다. 설치 및 활용법은 4회차에서 다룬다.</p>
+<h3>3-2. 기능의 우선순위 정하기 — MVP</h3>
+<p>MVP는 가능한 모든 기능을 빠르게 넣는 것이 아니라 핵심 기능이 실제로 도움이 되는지 확인할 수 있는 최소 결과물이다.</p>
+<table>
+<thead>
+<tr>
+<th>예시</th>
+<th>우선 개발</th>
+<th>필요해진 뒤 추가</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>글눈</td>
+<td>글 선택·읽기·미션·피드백</td>
+<td>개인화 추천, 상세 통계, 결제 등</td>
+</tr>
+<tr>
+<td>이미지 분석 도구</td>
+<td>파일 입력·분류·결과 출력</td>
+<td>로그인, 공유, 결과 대시보드</td>
+</tr>
+<tr>
+<td>연구용 Excel 예측기</td>
+<td>엑셀 입력·예측·결과 파일</td>
+<td>사용자별 권한 및 다중 사용자 협업</td>
+</tr>
+<tr>
+<td>isFam</td>
+<td>가족 화자 검증 및 합성음 분석에 필요한 핵심 흐름</td>
+<td>확장 기능은 검증 결과와 제품 요구에 따라 판단</td>
+</tr>
+</tbody></table>
+<p>글눈과 isFam의 항목은 실제 프로젝트 방향을 설명하기 위한 강의용 기능 분류이며, 승인된 최종 릴리즈 목록 또는 구현 완료 여부를 뜻하지 않는다.</p>
+<h3>3-3. 요구사항을 기능 명세로 바꾸기</h3>
+<p>PRD(Product Requirements Document)는 무엇을 왜 만들고 어떤 조건을 만족해야 하는지 기록하는 문서다. 작은 도구는 표 한 장으로 충분하다.</p>
+<table>
+<thead>
+<tr>
+<th>기능 ID</th>
+<th>기능</th>
+<th>입력</th>
+<th>동작·출력</th>
+<th>완료 기준</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F-01</td>
+<td>이미지 업로드</td>
+<td>이미지 파일</td>
+<td>지원 형식인지 확인한 후 사용자에게 표시</td>
+<td>정상 이미지 선택·표시 가능</td>
+</tr>
+<tr>
+<td>F-02</td>
+<td>분석 실행</td>
+<td>선택한 이미지</td>
+<td>기존 분류 모델로 추론</td>
+<td>실제 모델의 클래스와 점수 반환</td>
+</tr>
+<tr>
+<td>F-03</td>
+<td>결과 출력</td>
+<td>예측 결과</td>
+<td>화면에 클래스와 주의사항 표시</td>
+<td>결과가 입력 이미지와 일치하는 요청에 표시됨</td>
+</tr>
+<tr>
+<td>F-04</td>
+<td>오류 처리</td>
+<td>손상·빈 파일, 추론 실패</td>
+<td>이해 가능한 오류 표시</td>
+<td>문제가 나도 종료되지 않고 다시 시도 가능</td>
+</tr>
+</tbody></table>
+<p>위 표는 2회차 이미지 모델을 서비스에 연결한다는 가정의 교육용 명세 예시다. 실제 기획에서 사용하는 작성 방식을 설명한다.</p>
+<h3>3-4. GPT에게 요구사항 작성 시키기</h3>
+<aside class="prompt"><b>업무 요청·문서 예시</b><p>승인된 초기 기획과 조사 결과를 바탕으로 MVP 기능 명세를 작성해.
+기능별 입력, 처리 규칙, 정상 결과, 예외 상황,
+완료 여부를 검증할 수 있는 인수 조건을 구체화해.
+우선 구현할 기능과 제외할 기능을 나누고,
+내가 아직 정하지 않은 사항은 임의로 확정하지 말고 질문해.
+아직 코드를 수정하지 마.</p>
+</aside>
+
+
+</section>
+<section class="unit" id="part-4"><h2>실제 개발하기 전에 설계하는 것들</h2><h3>4-1. 기술보다 사용자와 데이터의 이동 흐름 먼저 그리기</h3>
+<figure class="diagram mermaid-figure">
+<figcaption>기술보다 사용자와 데이터의 이동 흐름 먼저 그리기</figcaption>
+<div class="mermaid-scroll" tabindex="0" role="region" aria-label="기술보다 사용자와 데이터의 이동 흐름 먼저 그리기 다이어그램">
+<img src="../assets/diagrams/diagram-3-3.svg" alt="기술보다 사용자와 데이터의 이동 흐름 먼저 그리기 다이어그램" width="502" height="763" loading="lazy" decoding="async">
+</div>
+<div class="mermaid-controls"><a href="../assets/diagrams/diagram-3-3.svg" target="_blank" rel="noopener">다이어그램 크게 보기 ↗</a></div>
+<details><summary>Notion Mermaid 원문</summary><pre><code class="language-mermaid">flowchart TB
+ A["사용자가 이미지 선택"] --&gt; B{"입력 정상?"}
+ B -- "아니오" --&gt; C["오류 안내·파일 다시 선택"]
+ B -- "예" --&gt; D["분석 버튼"]
+ D --&gt; E["모델 추론"]
+ E --&gt; F{"분석 성공?"}
+ F -- "아니오" --&gt; G["실패 표시·재시도"]
+ F -- "예" --&gt; H["결과 화면"]
+ H --&gt; I["추가 입력 또는 종료"]</code></pre></details>
+</figure><ul>
+<li>UI Flow: 사용자가 어떤 화면과 행동을 거치는지.</li>
+<li>Logic Flow: 내부에서 어떤 조건과 로직으로 처리되는지.</li>
+<li>정상 흐름뿐 아니라 입력 실패·네트워크 실패 등 예외 상황도 포함.</li>
+<li>여기서 화면이 몇 개 필요한지, 어떤 API와 데이터가 필요한지가 구체화된다.</li>
+</ul>
+<p>실제 진행양식에서는 Codex로 편집 가능한 <a href="https://Draw.io">Draw.io</a> 파일을 만들고 강사가 직접 수정을 검토한다. 단순 기능은 위와 같은 흐름도 한 장이면 충분하다.</p>
+<h3>4-2. 시스템 아키텍처 설계</h3>
+<p>1회차에서 기본 개념을 배웠으므로 여기서는 어떤 근거로 실제 기술 구성을 결정하는지 설명한다.</p>
+<table>
+<thead>
+<tr>
+<th>판단 요소</th>
+<th>확인할 질문</th>
+<th>설계 방향</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>사용하는 장소</td>
+<td>내 PC에서만 사용할 것인가, 인터넷에 공개할 것인가?</td>
+<td>로컬 프로그램 또는 웹 서비스</td>
+</tr>
+<tr>
+<td>데이터 민감도</td>
+<td>원본 파일을 외부 서버에 보낼 수 있는가?</td>
+<td>로컬 처리 또는 허용된 서버</td>
+</tr>
+<tr>
+<td>모델 크기</td>
+<td>사용자 기기에서 처리 가능한가?</td>
+<td>온디바이스 추론 또는 모델 서버</td>
+</tr>
+<tr>
+<td>저장 필요</td>
+<td>결과와 사용 이력을 계속 보관할 것인가?</td>
+<td>파일·DB·저장 안 함 중 선택</td>
+</tr>
+<tr>
+<td>사용자 수</td>
+<td>동시에 여러 사람이 쓸 것인가?</td>
+<td>필요한 서버와 자원 계획</td>
+</tr>
+<tr>
+<td>비용</td>
+<td>호출·서버 유지 비용을 감당할 수 있는가?</td>
+<td>API 또는 직접 운영 비교</td>
+</tr>
+<tr>
+<td>유지보수</td>
+<td>이후 내가 수정하고 관리할 수 있는가?</td>
+<td>적은 구성 요소와 익숙한 기술 우선</td>
+</tr>
+</tbody></table>
+<figure class="diagram mermaid-figure">
+<figcaption>로컬 도구와 온라인 서비스를 구성하는 방식</figcaption>
+<div class="mermaid-scroll" tabindex="0" role="region" aria-label="시스템 아키텍처 설계 다이어그램">
+<img src="../assets/diagrams/diagram-3-4.svg" alt="시스템 아키텍처 설계 다이어그램" width="1516" height="195" loading="lazy" decoding="async">
+</div>
+<div class="mermaid-controls"><a href="../assets/diagrams/diagram-3-4.svg" target="_blank" rel="noopener">다이어그램 크게 보기 ↗</a></div>
+<details><summary>Notion Mermaid 원문</summary><pre><code class="language-mermaid">flowchart LR
+ subgraph Local["개인 연구용 모델 도구"]
+ L["사용자"] --&gt; P["로컬 UI + 추론 프로그램"]
+ P --&gt; O["결과 파일"]
+ end
+ subgraph Web["온라인 모델 분석 서비스"]
+ U["브라우저"] --&gt; F["프론트엔드"]
+ F --&gt; B["백엔드 API"]
+ B --&gt; M["AI 모델 런타임"]
+ B -. "저장 필요시" .-&gt; DB[("DB / 스토리지")]
+ end</code></pre></details>
+</figure><p>같은 AI 모델이라도 사용 목적과 환경에 따라 구성은 달라진다. 개인 연구용으로 충분한 작업에 불필요하게 클라우드·DB·복잡한 인증을 붙이지 않는다. 반대로 여러 사람이 사용하고 민감한 데이터가 오가는 서비스라면 권한·저장·운영을 고려한다.</p>
+<h3>4-3. 실제 프로젝트에서의 기술 선택 사례</h3>
+<table>
+<thead>
+<tr>
+<th>프로젝트</th>
+<th>핵심 기술·구성</th>
+<th>강의에서 설명할 선택 문제</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>isFam</td>
+<td>Android, ECAPA-TDNN, Wav2Vec2 기반 탐지, FastAPI, ONNX Runtime</td>
+<td>화자 검증과 합성음 탐지를 나눠야 하는 이유, 기기와 서버에서 각각 실행하는 방향</td>
+</tr>
+<tr>
+<td>TUNIT</td>
+<td>Spring Boot, PostgreSQL, 외부 음악 데이터 API</td>
+<td>음악 데이터 관리, 외부 API와 내부 데이터 모델의 연결, 제공자 오류 대응</td>
+</tr>
+<tr>
+<td>글눈</td>
+<td>초기 기획 및 콘텐츠 흐름 설계</td>
+<td>기능·콘텐츠 요구를 먼저 결정하고 그에 맞춰 기술 선정</td>
+</tr>
+</tbody></table>
+<p>TUNIT의 코드 시연 자료: <a href="https://github.com/jooho-le/TUNIT/tree/dev">GitHub – TUNIT</a></p>
+<p>실제 저장소의 구조나 프로젝트의 최신 기술·구현 상태는 강의 전에 강사의 현재 코드로 확인한다. 표는 알려진 기술 및 방향을 바탕으로 구성했으며 검증되지 않은 의사결정 이력을 단정하지 않는다.</p>
+<h3>4-4. 데이터 설계 — 무엇을 저장할지 먼저 결정</h3>
+<table>
+<thead>
+<tr>
+<th>데이터 예시</th>
+<th>저장 여부 판단</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>이미지 원본</td>
+<td>추후 조회가 필요한지, 민감정보인지 확인</td>
+</tr>
+<tr>
+<td>분석 결과</td>
+<td>사용자가 나중에 비교해야 하는 경우 저장 검토</td>
+</tr>
+<tr>
+<td>모델 버전</td>
+<td>과거 결과가 어느 모델에서 생성됐는지 기록할 필요</td>
+</tr>
+<tr>
+<td>사용자 계정</td>
+<td>식별·공유·인증이 필요한 서비스에서만 추가</td>
+</tr>
+<tr>
+<td>API Key 등 비밀값</td>
+<td>코드와 DB에 무단 노출하지 않고 비밀값 관리 방식 사용</td>
+</tr>
+</tbody></table>
+<figure class="diagram mermaid-figure">
+<figcaption>모델 버전과 분석 기록의 관계</figcaption>
+<div class="mermaid-scroll" tabindex="0" role="region" aria-label="데이터 설계 — 무엇을 저장할지 먼저 결정 다이어그램">
+<img src="../assets/diagrams/diagram-3-5.svg" alt="데이터 설계 — 무엇을 저장할지 먼저 결정 다이어그램" width="298" height="466" loading="lazy" decoding="async">
+</div>
+<div class="mermaid-controls"><a href="../assets/diagrams/diagram-3-5.svg" target="_blank" rel="noopener">다이어그램 크게 보기 ↗</a></div>
+<details><summary>Notion Mermaid 원문</summary><pre><code class="language-mermaid">erDiagram
+ ANALYSIS {
+   string id PK
+   string input_reference
+   string result
+   string model_version
+   datetime created_at
+ }
+ MODEL_VERSION {
+   string version PK
+   string model_name
+ }
+ MODEL_VERSION ||--o{ ANALYSIS : produces</code></pre></details>
+</figure><p>위 ERD는 결과 이력을 저장하는 모델 분석 서비스의 단순 예시다. 원본 파일 보관 자체를 기본값으로 두지 않는다. 실제 진행양식에서는 데이터 항목을 확정하고 필요한 경우 <a href="https://dbdiagram.io">dbdiagram.io</a>에서 편집 가능한 DBML로 설계한다.</p>
+<h3>4-5. API 명세 — 화면과 모델 사이의 약속</h3>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>설계 예시</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>기능</td>
+<td>이미지 분석</td>
+</tr>
+<tr>
+<td>요청</td>
+<td>POST /analyze</td>
+</tr>
+<tr>
+<td>입력</td>
+<td>지원하는 이미지 파일 1개</td>
+</tr>
+<tr>
+<td>정상 응답</td>
+<td>예측 클래스, 점수, 모델 버전</td>
+</tr>
+<tr>
+<td>실패 응답</td>
+<td>잘못된 형식, 파일 크기 초과, 추론 실패</td>
+</tr>
+<tr>
+<td>검증 조건</td>
+<td>실제 모델 호출, 입력 오류 구분, 불필요한 원본 저장 없음</td>
+</tr>
+</tbody></table>
+<pre><code class="language-json">{
+  "label": "class_a",
+  "score": 0.87,
+  "model_version": "v1"
+}
+</code></pre>
+<p>예시 JSON은 실제 점수가 아니라 인터페이스 설계를 설명하기 위한 가상 값이다. 모델 점수가 일반적인 확률인지, 비교 점수인지, 분류 신뢰도인지 문서에 의미를 명시한다.</p>
+<h3>4-6. 설계 산출물 만들기 요청문</h3>
+<aside class="prompt"><b>업무 요청·문서 예시</b><p>승인된 기획과 기능 명세를 읽고 아직 구현은 하지 마.
+사용자 흐름과 내부 로직, 시스템 아키텍처를 설계해.
+기술 후보를 비용, 구현 난이도, 데이터 제약, 유지보수 측면에서 비교해.
+DB가 필요하다면 저장할 값과 데이터 관계를 설계하고,
+API별 입력·출력·오류·권한 조건을 작성해.
+실제로 수정 가능한 설계 파일과 사람이 검토할 설계 요약을 남겨.
+필요 없는 구성 요소는 제외한 이유를 밝혀.</p>
+</aside>
+
+
+</section>
+<section class="unit" id="part-5"><h2>UI/UX 디자인 및 개발 승인</h2><h3>5-1. AI에게 디자인을 맡기기 전 정할 것</h3>
+<table>
+<thead>
+<tr>
+<th>결정할 요소</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>사용자 목표</td>
+<td>화면에서 가장 중요한 행동</td>
+</tr>
+<tr>
+<td>필요한 화면</td>
+<td>기능과 화면 개수를 일치시킴</td>
+</tr>
+<tr>
+<td>스타일 방향</td>
+<td>레퍼런스를 기준으로 일관된 작업</td>
+</tr>
+<tr>
+<td>컴포넌트 규칙</td>
+<td>버튼·카드·입력창 등의 재사용</td>
+</tr>
+<tr>
+<td>상태 설계</td>
+<td>로딩, 결과 없음, 실패 등 실제 사용 상황</td>
+</tr>
+<tr>
+<td>반응형·접근성</td>
+<td>실제 사용 기기와 조작 환경에 맞춤</td>
+</tr>
+</tbody></table>
+<p>글눈의 초기 기획서에서 글 선택 → 읽기 → 미션 → 피드백 과정과 실제 예시 문항을 먼저 정리한 것처럼, 시각 디자인 이전에 사용자가 해야 할 행동을 구체화한다.</p>
+<h3>5-2. 실제 디자인 도구 사용 흐름</h3>
+<figure class="diagram mermaid-figure">
+<figcaption>실제 디자인 도구 사용 흐름</figcaption>
+<div class="mermaid-scroll" tabindex="0" role="region" aria-label="실제 디자인 도구 사용 흐름 다이어그램">
+<img src="../assets/diagrams/diagram-3-6.svg" alt="실제 디자인 도구 사용 흐름 다이어그램" width="250" height="673" loading="lazy" decoding="async">
+</div>
+<div class="mermaid-controls"><a href="../assets/diagrams/diagram-3-6.svg" target="_blank" rel="noopener">다이어그램 크게 보기 ↗</a></div>
+<details><summary>Notion Mermaid 원문</summary><pre><code class="language-mermaid">flowchart LR
+ A["기능·UI Flow"] --&gt; B["Refero Styles 레퍼런스"]
+ B --&gt; C["Hallmark 등 시안 비교"]
+ C --&gt; D["UI/UX Pro Max 등 디자인 규칙 제안"]
+ D --&gt; E["내가 시안 선택"]
+ E --&gt; F["DESIGN.md 작성"]
+ F --&gt; G["Codex 화면 구현"]
+ G --&gt; H["실제 화면 검수"]</code></pre></details>
+</figure><table>
+<thead>
+<tr>
+<th>파일·도구</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>레퍼런스</td>
+<td>원하는 레이아웃·분위기 참고</td>
+</tr>
+<tr>
+<td>시안</td>
+<td>구현 전 다른 방향을 비교</td>
+</tr>
+<tr>
+<td><code>DESIGN.md</code></td>
+<td>색상·텍스트·간격·컴포넌트·반응형·상태 규칙</td>
+</tr>
+<tr>
+<td>실제 브라우저·앱 화면</td>
+<td>구현 결과를 사용자 흐름 기준으로 검증</td>
+</tr>
+</tbody></table>
+<p>이는 주호가 현재 진행양식에 정해 둔 도구 활용 흐름이다. 디자인 도구 설치·상세 명령은 4회차로 넘긴다. 실험용 도구에 복잡한 디자인 시스템을 무조건 적용하지 않는다.</p>
+<h3>5-3. 구현 직전 승인 체크리스트</h3>
+<ul>
+<li>서비스 또는 프로그램의 목적이 명확하다.</li>
+<li>필요한 입력·출력·예외 조건이 정리됐다.</li>
+<li>구현할 범위와 제외할 범위를 확정했다.</li>
+<li>기술 구성과 비용·데이터 제약을 검토했다.</li>
+<li>사용 흐름 및 필요한 화면을 정했다.</li>
+<li>필요한 모델 및 데이터 접근 여부를 확인했다.</li>
+<li>구현 결과를 검증할 수 있는 인수 조건이 있다.</li>
+</ul>
+<p>작은 프로젝트는 한 문서에 위 항목을 정리하면 충분하다. 규모가 커질수록 별도의 설계 문서와 작업 트래커를 활용한다.</p>
+</section>
+<section class="unit" id="part-6"><h2>실제 Notion 작업 트래커와 Codex 개발 전달 방식</h2><h3>6-1. 진행양식의 작업 트래커 시연</h3>
+<p>실제 페이지: <strong>작업 트래커</strong></p>
+<p>주호는 프로젝트마다 준비·기획·설계·디자인·개발·QA·운영 작업을 단계별로 관리한다.</p>
+<table>
+<thead>
+<tr>
+<th>작업 구분</th>
+<th>설명</th>
+<th>완료 처리할 조건</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>내가 결정</td>
+<td>요구사항, 기술 선택, 시안 승인</td>
+<td>내가 검토하고 승인</td>
+</tr>
+<tr>
+<td>Codex 개발</td>
+<td>코드 구현 및 기능 수정</td>
+<td>변경 코드와 실제 동작 확인</td>
+</tr>
+<tr>
+<td>검증 필요</td>
+<td>빌드, 테스트, 실행 결과 확인</td>
+<td>인수 조건 충족 및 미해결 이슈 기록</td>
+</tr>
+<tr>
+<td>보류</td>
+<td>불필요 또는 후속 단계 작업</td>
+<td>생략·보류 이유 기록</td>
+</tr>
+</tbody></table>
+<p>예를 들어 모델 분석 웹 기능을 만들 때의 작업 분리:</p>
+<table>
+<thead>
+<tr>
+<th>작업</th>
+<th>선행 조건</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>기존 모델 실행 검증</td>
+<td>모델 파일 및 추론 코드</td>
+<td>샘플 입력 처리 성공</td>
+</tr>
+<tr>
+<td>입력·출력 규칙 확정</td>
+<td>추론 결과 형식 이해</td>
+<td>명세 승인</td>
+</tr>
+<tr>
+<td>분석 기능 구현</td>
+<td>API 설계</td>
+<td>정상 요청과 오류 테스트</td>
+</tr>
+<tr>
+<td>화면 개발</td>
+<td>사용자 흐름·API 계약</td>
+<td>파일 입력 및 결과 확인</td>
+</tr>
+<tr>
+<td>통합 검증</td>
+<td>화면과 모델 연결</td>
+<td>새 파일 처음부터 끝까지 처리</td>
+</tr>
+<tr>
+<td>배포 또는 실행 문서</td>
+<td>전체 기능 테스트</td>
+<td>새 환경에서도 사용 가능</td>
+</tr>
+</tbody></table>
+<figure class="diagram mermaid-figure">
+<figcaption>진행양식의 작업 트래커 시연</figcaption>
+<div class="mermaid-scroll" tabindex="0" role="region" aria-label="진행양식의 작업 트래커 시연 다이어그램">
+<img src="../assets/diagrams/diagram-3-7.svg" alt="진행양식의 작업 트래커 시연 다이어그램" width="311" height="402" loading="lazy" decoding="async">
+</div>
+<div class="mermaid-controls"><a href="../assets/diagrams/diagram-3-7.svg" target="_blank" rel="noopener">다이어그램 크게 보기 ↗</a></div>
+<details><summary>Notion Mermaid 원문</summary><pre><code class="language-mermaid">flowchart LR
+ M["모델 실행 검증"] --&gt; R["입력·출력 설계"]
+ R --&gt; B["모델 API 구현"]
+ R --&gt; U["화면 구현"]
+ B --&gt; T["통합 테스트"]
+ U --&gt; T
+ T --&gt; D["실용화"]</code></pre></details>
+</figure><h3>6-2. Codex로 전달할 개발 패키지</h3>
+<table>
+<thead>
+<tr>
+<th>내용</th>
+<th>전달 이유</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>승인된 기획서·기능 명세</td>
+<td>구현해야 할 기능의 범위</td>
+</tr>
+<tr>
+<td>기술 설계·API 계약</td>
+<td>서로 다른 기능이 맞물리는 구조</td>
+</tr>
+<tr>
+<td>모델 실행 코드·가중치 위치</td>
+<td>실제 AI 기능을 사용하도록 연결</td>
+</tr>
+<tr>
+<td><code>DESIGN.md</code></td>
+<td>화면 디자인의 규칙</td>
+</tr>
+<tr>
+<td><code>AGENTS.md</code></td>
+<td>프로젝트 공통 개발 규칙</td>
+</tr>
+<tr>
+<td>작업 트래커의 현재 작업</td>
+<td>이번에 해야 할 일만 정확히 전달</td>
+</tr>
+<tr>
+<td>인수 조건 및 실행 방법</td>
+<td>개발 완료 여부 검증</td>
+</tr>
+</tbody></table>
+<p>Notion MCP가 연결된 경우 해당 작업의 페이지를 읽도록 요청한다. 연결되지 않았다면 승인 문서를 복사하거나 Markdown 파일로 저장하여 전달한다. 오래된 대화 내용과 승인된 문서가 충돌하면 먼저 확인한다.</p>
+<h3>6-3. 한꺼번에 만들기보다 작업을 단위별로 맡기기</h3>
+<table>
+<thead>
+<tr>
+<th>비효율적인 지시</th>
+<th>구체적인 지시</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>앱 하나 전부 만들어줘</td>
+<td>첫 작업인 이미지 업로드와 입력 검증만 구현해</td>
+</tr>
+<tr>
+<td>전체 디자인 예쁘게 바꿔줘</td>
+<td><code>DESIGN.md</code>에 맞춰 분석 화면만 수정해</td>
+</tr>
+<tr>
+<td>모델 정확도 높여줘</td>
+<td>현재 모델 평가 결과를 분석하고 오류가 많은 클래스를 확인해</td>
+</tr>
+<tr>
+<td>잘 되는지 확인해줘</td>
+<td>입력 없음, 손상 파일, 정상 파일의 실제 테스트를 진행해</td>
+</tr>
+</tbody></table>
+<aside class="prompt"><b>업무 요청·문서 예시</b><p>Notion의 승인된 기획·설계와 현재 저장소를 먼저 확인하고
+이번 작업인 [작업 이름]만 진행해.</p>
+<p>기존 기능, API 계약, 승인된 디자인 규칙을 유지해.
+수정할 파일과 구현 계획, 테스트 방법을 먼저 설명하고,
+큰 설계 변경은 내 확인을 받은 뒤 진행해.
+구현 완료 후 실제 실행·테스트 결과, 변경 파일,
+미해결 문제와 다음 작업을 보고해.</p>
+<p>데이터 삭제, 유료 API 사용 및 배포를 임의로 수행하지 마.</p>
+</aside>
+
+
+<p>진행양식에서는 큰 작업에 Superpowers의 계획·디버깅·검증 방식을 적용하며 작은 수정에서는 도구의 사용 비용과 불필요한 절차를 줄인다. AI에게 승인된 요구와 관계없는 기능을 추가하도록 맡기지 않는다.</p>
+</section>
+<section class="unit" id="part-7"><h2>실행 후 문제를 확인하고 개선하는 방식</h2><h3>7-1. 실제 결과 검토 루틴</h3>
+<figure class="diagram mermaid-figure">
+<figcaption>실제 결과 검토 루틴</figcaption>
+<div class="mermaid-scroll" tabindex="0" role="region" aria-label="실제 결과 검토 루틴 다이어그램">
+<img src="../assets/diagrams/diagram-3-8.svg" alt="실제 결과 검토 루틴 다이어그램" width="328" height="974" loading="lazy" decoding="async">
+</div>
+<div class="mermaid-controls"><a href="../assets/diagrams/diagram-3-8.svg" target="_blank" rel="noopener">다이어그램 크게 보기 ↗</a></div>
+<details><summary>Notion Mermaid 원문</summary><pre><code class="language-mermaid">flowchart TB
+ A["Codex가 구현 완료 보고"] --&gt; B["강사가 새로 실행"]
+ B --&gt; C["기획·명세와 화면 비교"]
+ C --&gt; D["문제 재현 및 로그 확인"]
+ D --&gt; E["ChatGPT와 개선방향 논의"]
+ E --&gt; F["Notion에 변경 요구 확정"]
+ F --&gt; G["Codex에 대상 작업 수정 요청"]
+ G --&gt; H["변경 파일·회귀 테스트 확인"]
+ H --&gt; I{"요구사항 만족?"}
+ I -- "아니오" --&gt; D
+ I -- "예" --&gt; J["작업 완료 처리"]</code></pre></details>
+</figure><p>코드가 작성된 것, 빌드가 성공한 것, 원하는 기능이 실제 동작하는 것은 각각 다르다.</p>
+<h3>7-2. 문제가 생겼을 때 전달할 정보</h3>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>예시</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>문제 발생 위치</td>
+<td>/analyze 화면에서 파일 업로드</td>
+</tr>
+<tr>
+<td>재현 순서</td>
+<td>이미지 선택 → 분석 버튼 클릭</td>
+</tr>
+<tr>
+<td>기대 동작</td>
+<td>실제 분류값과 모델 버전 표시</td>
+</tr>
+<tr>
+<td>실제 동작</td>
+<td>로딩이 끝나지 않음</td>
+</tr>
+<tr>
+<td>증거</td>
+<td>화면 캡처, 콘솔 오류, 응답 내용, 서버 로그</td>
+</tr>
+<tr>
+<td>수정 범위</td>
+<td>기존 화면과 모델 유지, 처리 실패 상태 개선</td>
+</tr>
+</tbody></table>
+<aside class="prompt"><b>업무 요청·문서 예시</b><p>아래 오류를 재현하고 원인을 먼저 찾아줘.
+[문제 발생 화면]
+[재현 순서]
+[기대 동작 / 실제 동작]
+[로그 또는 오류 내용]</p>
+<p>원인을 확인하기 전 여러 파일을 임의로 수정하지 마.
+근본 원인에 해당하는 범위만 변경하고
+같은 조건으로 다시 테스트한 실제 결과를 보고해.
+관련된 다른 기능에도 문제가 발생하지 않는지 확인해.</p>
+</aside>
+
+
+<h3>7-3. 진행 중 설계 변경이 필요한 경우</h3>
+<table>
+<thead>
+<tr>
+<th>변경 유형</th>
+<th>처리</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>텍스트·간격 등 단순 UI 수정</td>
+<td>해당 변경만 요청</td>
+</tr>
+<tr>
+<td>API 응답 항목 수정</td>
+<td>화면·서버와 명세에 같이 반영</td>
+</tr>
+<tr>
+<td>데이터 구조 변경</td>
+<td>마이그레이션, 기존 데이터 영향, 백업 검토</td>
+</tr>
+<tr>
+<td>AI 모델 교체</td>
+<td>동일 입력·평가 기준으로 성능 및 출력 계약 비교</td>
+</tr>
+<tr>
+<td>핵심 기획 변경</td>
+<td>Notion 기획 → 기능 명세 → 코드 순서로 변경</td>
+</tr>
+</tbody></table>
+<p>설계가 변경될 때 Notion과 저장소가 서로 다른 상태가 되지 않도록 승인된 기록과 실제 구현을 맞춘다. 기존 데이터 삭제, 비용 발생, 운영 중 서비스 변경 등 영향이 큰 작업은 별도 검토한다.</p>
+</section>
+<section class="unit" id="part-8"><h2>QA 및 실제 사용할 수 있는 형태로 완성하기</h2><h3>8-1. 완성 여부를 직접 확인하는 기준</h3>
+<table>
+<thead>
+<tr>
+<th>확인 항목</th>
+<th>실제 검증 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>정상 기능</td>
+<td>새로운 테스트 데이터로 처음부터 끝까지 실행</td>
+</tr>
+<tr>
+<td>예외 기능</td>
+<td>빈 값, 손상 파일, 잘못된 입력, 모델 실행 실패</td>
+</tr>
+<tr>
+<td>사용성</td>
+<td>사용자 입장에서 실행할 위치와 결과 의미가 이해되는가?</td>
+</tr>
+<tr>
+<td>AI 기능</td>
+<td>실제 모델이 연결됐는지, 가짜·고정 응답이 아닌지 확인</td>
+</tr>
+<tr>
+<td>재현성</td>
+<td>README대로 새 환경에서 설치 및 실행</td>
+</tr>
+<tr>
+<td>데이터</td>
+<td>허용된 데이터만 사용하거나 보관 여부 확인</td>
+</tr>
+<tr>
+<td>운영 가능성</td>
+<td>실행 환경·비밀값·비용·로그·오류 대응 확인</td>
+</tr>
+</tbody></table>
+<h3>8-2. 결과물별 실용화 방식</h3>
+<table>
+<thead>
+<tr>
+<th>최종 결과물</th>
+<th>준비할 것</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>개인 업무 자동화</td>
+<td>실행 명령, 입력·출력 폴더, 오류 로그, 필요시 스케줄링</td>
+</tr>
+<tr>
+<td>연구용 분석 프로그램</td>
+<td>모델 버전, 입력 형식, 평가 결과, 재현 가능한 실행 절차</td>
+</tr>
+<tr>
+<td>실행 파일</td>
+<td>해당 운영체제에서 실행·모델 리소스 포함 여부 검증</td>
+</tr>
+<tr>
+<td>웹 서비스</td>
+<td>배포 환경, DB 필요 여부, 환경변수, 실제 URL에서 기능 테스트</td>
+</tr>
+<tr>
+<td>모바일 앱</td>
+<td>실제 기기 실행, 카메라·마이크 등 권한, 네트워크·모델 동작 검증</td>
+</tr>
+</tbody></table>
+<p>개발이 끝나도 누구도 실행할 수 없다면 실용화된 결과가 아니다. 배포 수단은 제작 목표에 따라 선택하고 운영 환경에서의 동작을 별도로 확인한다. 해당 절차의 구체적 최신 설정은 4회차에서 필요한 도구 위주로 확인한다.</p>
+<h3>8-3. 운영 및 다음 개선</h3>
+<ul>
+<li>사용자가 첫 실행에서 어디서 막히는지 확인.</li>
+<li>서비스가 필요한 모델 오류 및 사용 과정 기록.</li>
+<li>실제 비용과 불필요한 기능 파악.</li>
+<li>모델을 바꾸면 같은 검증 기준으로 다시 테스트.</li>
+<li>개선이 필요하면 Notion에서 작업을 새로 정의하고 변경 근거 기록.</li>
+</ul>
+</section>
+<section class="unit" id="summary-1"><h2>강사 실제 시연 순서</h2><table>
+<thead>
+<tr>
+<th>시연</th>
+<th>자료·화면</th>
+<th>보여줄 포인트</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>① 기획 과정</td>
+<td>글눈 초기 아이디어 문서와 기획 초안</td>
+<td>아이디어와 요구를 보완하고 미확정 가설 구분</td>
+</tr>
+<tr>
+<td>② 프로젝트 관리</td>
+<td>진행양식과 실제 작업 트래커</td>
+<td>작업을 단계별로 분리하고 승인·상태 관리</td>
+</tr>
+<tr>
+<td>③ 기술 설계</td>
+<td>isFam 아키텍처·TUNIT 코드 등</td>
+<td>모델·서버·DB·외부 API의 선택과 연결</td>
+</tr>
+<tr>
+<td>④ 개발 전달</td>
+<td>VS Code + Codex, 승인 문서·<code>AGENTS.md</code>·<code>DESIGN.md</code> 예시</td>
+<td>구현 범위와 인수 조건을 전달하는 방법</td>
+</tr>
+<tr>
+<td>⑤ 구현 검토</td>
+<td>실행 가능한 실제 프로젝트 화면, 코드 변경 및 테스트 로그</td>
+<td>AI 작성 코드가 실제로 동작하는지 판단</td>
+</tr>
+<tr>
+<td>⑥ 실용화</td>
+<td>실제 동작하는 실행 결과 또는 배포 화면</td>
+<td>실행 파일·웹·로컬 도구 등의 사용 조건</td>
+</tr>
+</tbody></table>
+<p>강의 전에 실제 공개 가능한 문서와 코드, 동작하는 화면을 준비한다. 글눈은 기획 과정 시연에, 완성 또는 실행이 확인된 다른 프로젝트는 개발 및 사용 단계 시연에 활용한다. 프로젝트가 사용했던 모든 역사적 의사결정을 재구성하거나 완료되지 않은 기능을 성공 사례로 제시하지 않는다.</p>
+</section>
+<section class="unit" id="summary-2"><h2>최종 확인 — 수강생이 가져갈 개발 방법</h2><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>스스로 확인할 질문</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>아이디어</td>
+<td>AI에 무엇을 물어봐야 방향이 정해지는가?</td>
+</tr>
+<tr>
+<td>기획</td>
+<td>사용자, 필요한 기능, 입력과 결과가 무엇인가?</td>
+</tr>
+<tr>
+<td>조사</td>
+<td>어떤 기존 기술과 자료를 활용할 수 있는가?</td>
+</tr>
+<tr>
+<td>설계</td>
+<td>어떤 구성으로 개발하는 것이 가장 단순하고 적합한가?</td>
+</tr>
+<tr>
+<td>전달</td>
+<td>Codex가 임의로 판단하지 않도록 무엇을 제공해야 하는가?</td>
+</tr>
+<tr>
+<td>개발</td>
+<td>어떤 작업부터 수행하고 어디까지 수정해야 하는가?</td>
+</tr>
+<tr>
+<td>검증</td>
+<td>실제로 원하는 동작을 하는지 어떻게 확인하는가?</td>
+</tr>
+<tr>
+<td>실용화</td>
+<td>내가 또는 다른 사람이 실제로 실행하고 사용할 수 있는가?</td>
+</tr>
+</tbody></table>
+<aside class="note">3회차의 목표는 개발 도구를 많이 설치하거나 새로운 앱 하나를 완성하는 것이 아니다. 앞으로 수강생이 만들고 싶은 연구 도구·모델 기반 기능·서비스가 생겼을 때 스스로 개발 과정을 설계하고 AI를 활용해 결과를 끝까지 관리할 수 있도록 하는 것이다.</aside>
+
+
+</section>
+<section class="unit" id="summary-3"><h2>다음 회차 연결</h2><p>4회차에서는 이 개발 흐름에 실제로 붙일 수 있는 MCP, GitHub 연동, Skills, 전문 개발 도구, 테스트 및 자동화 방식을 구체적으로 다룬다. 왜 필요한지, 언제 써야 하는지, 어떻게 연결하고 실제 작업을 맡기는지에 집중한다.</p>
+</section>
+</article></div></main><footer><div class="wrap"><a href="02.html">← 2회차</a><a href="04.html">4회차 →</a></div></footer>
+</body></html>
