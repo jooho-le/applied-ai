@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f2ec">
+<title>2회차 · AI 모델 탐색·학습·활용</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script defer src="../assets/site.js"></script>
+</head>
+<body class="course-lesson">
+<a class="skip" href="#main">본문으로</a>
+<header class="site-nav"><a class="brand" href="../index.html">AI 실무 프로젝트</a><nav aria-label="상단 메뉴"><a href="../index.html">강의 홈</a><a href="#lesson-outline">목차</a></nav></header>
+<main id="main">
+<section class="lesson-intro" aria-labelledby="lesson-title"><div class="wrap hero-grid">
+<div><p class="eyebrow">제2회차</p><h1 id="lesson-title">AI 모델<br>탐색·학습·활용</h1><p class="hero-copy">기존 모델을 찾아 내 입력으로 실행하고, 이미지와 엑셀 데이터로 학습한 뒤 사용 가능한 기능에 연결합니다.</p><div class="actions"><a class="button" href="#part-1">강의 시작하기</a></div></div>
+<figure class="course-flow"><figcaption>2회차 강의 흐름</figcaption><ol><li><strong>모델 찾기와 실행</strong><span>입출력을 정하고 기존 모델로 기준 결과 확인</span></li><li><strong>필요한 만큼 학습</strong><span>이미지 전이학습과 엑셀 예측 모델 비교</span></li><li><strong>검증하고 연결</strong><span>새 입력으로 평가한 뒤 추론을 웹·앱·프로그램에 연결</span></li></ol></figure>
+</div></section>
+<div class="wrap reading">
+<aside class="outline" id="lesson-outline"><nav aria-label="2회차 목차"><h2>2회차 목차</h2><a href="#curriculum">전체 흐름</a><a href="#part-1">AI 기능 정의</a><a href="#part-2">모델·코드 탐색</a><a href="#part-3">기존 모델 실행</a><a href="#part-4">isFam 사례</a><a href="#part-5">이미지 학습</a><a href="#part-6">엑셀 예측</a><a href="#part-7">서비스 연결</a><a href="#part-8">문제 해결</a><a href="#check">결과물 확인</a><a href="#prep">준비 자료</a></nav></aside>
+<article class="lesson">
+<section class="unit intro"><h2>학습 목표</h2><p>필요한 기능에 맞는 모델을 선택하고, 공식 예제와 사용자 데이터로 실행합니다. 추가 학습이 필요하면 이미지 분류는 전이학습으로, 엑셀 데이터는 분류·회귀 모델로 접근합니다. isFam 사례로 여러 모델의 결과가 서비스 기능으로 연결되는 설계도 살펴봅니다.</p></section>
+<section class="unit" id="curriculum"><h2>전체 커리큘럼에서의 위치</h2><table>
+<thead>
+<tr>
+<th>회차</th>
+<th>주제</th>
+<th>연결되는 결과</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1회차</td>
+<td>AI 활용 개발 및 개발 기초</td>
+<td>개발 환경·기술 선정·개발 구조 이해</td>
+</tr>
+<tr>
+<td>2회차</td>
+<td>AI 모델 탐색·학습·활용</td>
+<td>실행 가능한 AI 모델과 추론 기능</td>
+</tr>
+<tr>
+<td>3회차</td>
+<td>실제 기획 및 개발 설계</td>
+<td>주호의 기획부터 개발·실용화 과정 시연</td>
+</tr>
+<tr>
+<td>4회차</td>
+<td>AI 개발 고도화 및 자동화</td>
+<td>GitHub·MCP·Skills·검증 자동화 활용</td>
+</tr>
+</tbody></table>
+<figure class="diagram mermaid-figure">
+<figcaption>전체 커리큘럼에서의 위치</figcaption>
+<div class="mermaid-scroll" tabindex="0" role="region" aria-label="전체 커리큘럼에서의 위치 다이어그램">
+<img src="../assets/diagrams/diagram-2-1.svg" alt="전체 커리큘럼에서의 위치 다이어그램" width="298" height="844" loading="lazy" decoding="async">
+</div>
+<div class="mermaid-controls"><a href="../assets/diagrams/diagram-2-1.svg" target="_blank" rel="noopener">다이어그램 크게 보기 ↗</a></div>
+<details><summary>Notion Mermaid 원문</summary><pre><code class="language-mermaid">flowchart LR
+ A["원하는 AI 기능 정의"] --&gt; B["모델·코드 탐색"]
+ B --&gt; C["기존 모델 실행"]
+ C --&gt; D{"기존 성능으로 충분한가?"}
+ D -- "아니오" --&gt; E["데이터 준비·학습·튜닝"]
+ E --&gt; F["새로운 데이터로 검증"]
+ D -- "예" --&gt; F
+ F --&gt; G["모델 저장·추론 코드 제작"]
+ G --&gt; H["웹·앱·프로그램에 연결"]</code></pre></details>
+</figure></section>
+<section class="unit" id="part-1"><h2>어떤 AI가 필요한지 먼저 파악하기</h2><h3>1-1. 만들고 싶은 기능에 맞는 AI 기술 선정</h3>
+<table>
+<thead>
+<tr>
+<th>만들고 싶은 기능</th>
+<th>AI 문제 유형</th>
+<th>탐색할 기술·모델 예시</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>이미지가 특정 종류인지 판단</td>
+<td>이미지 분류</td>
+<td>CNN, ResNet, MobileNet</td>
+</tr>
+<tr>
+<td>이미지에서 특정 물체의 위치 확인</td>
+<td>객체 탐지</td>
+<td>YOLO 계열</td>
+</tr>
+<tr>
+<td>이미지에서 영역을 정확히 구별</td>
+<td>이미지 분할</td>
+<td>U-Net, SAM 계열</td>
+</tr>
+<tr>
+<td>사진 속 글자 추출</td>
+<td>OCR</td>
+<td>Tesseract, PaddleOCR</td>
+</tr>
+<tr>
+<td>소리의 종류 분류</td>
+<td>오디오 분류</td>
+<td>YAMNet, 오디오 분류 모델</td>
+</tr>
+<tr>
+<td>목소리가 등록된 사람인지 비교</td>
+<td>화자 검증</td>
+<td>ECAPA-TDNN</td>
+</tr>
+<tr>
+<td>합성 음성 여부 판별</td>
+<td>오디오 딥페이크 탐지</td>
+<td>Wav2Vec2 기반 분류 모델</td>
+</tr>
+<tr>
+<td>음성을 텍스트로 변환</td>
+<td>음성 인식</td>
+<td>Whisper</td>
+</tr>
+<tr>
+<td>엑셀 기반 분류·수치 예측</td>
+<td>정형 데이터 분류·회귀</td>
+<td>Random Forest, XGBoost, CatBoost</td>
+</tr>
+<tr>
+<td>문서 질문 답변·요약</td>
+<td>LLM 활용</td>
+<td>LLM API, 로컬 LLM, RAG</td>
+</tr>
+</tbody></table>
+<p>이름이 유명한 모델을 선택하는 것보다 입력 데이터와 원하는 출력이 무엇인지 먼저 정해야 한다. 예를 들어 음성 인식 모델은 음성에서 글자를 추출하지만, 단독으로 화자 검증을 수행하는 모델은 아니다.</p>
+<h3>1-2. 기존 모델 사용, 추가 학습, 처음부터 학습의 구분</h3>
+<table>
+<thead>
+<tr>
+<th>방법</th>
+<th>실제 작업</th>
+<th>적합한 상황</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>사전 학습 모델 그대로 사용</td>
+<td>기존 가중치를 가져와 추론</td>
+<td>모델이 이미 필요한 기능을 수행</td>
+</tr>
+<tr>
+<td>설정·전처리·판단 기준 조정</td>
+<td>입력 크기, 임계값, 출력 처리 수정</td>
+<td>모델은 맞지만 실제 사용 환경에 맞춰야 함</td>
+</tr>
+<tr>
+<td>전이학습·파인튜닝</td>
+<td>사전 학습 모델의 일부 또는 전체 가중치를 내 데이터로 추가 학습</td>
+<td>새로운 클래스나 도메인에 맞춰야 함</td>
+</tr>
+<tr>
+<td>정형 데이터 모델 학습</td>
+<td>엑셀/CSV의 특성과 정답을 사용해 모델 학습</td>
+<td>실험 결과·수치·분류 예측</td>
+</tr>
+<tr>
+<td>처음부터 학습</td>
+<td>임의 초기 가중치로 학습</td>
+<td>연구 목적 또는 기존 모델로 해결하기 어려운 문제</td>
+</tr>
+<tr>
+<td>AI API 연결</td>
+<td>외부 모델을 API로 호출</td>
+<td>직접 모델을 운영하지 않고 기능을 사용하고 싶을 때</td>
+</tr>
+</tbody></table>
+<aside class="note">서비스 개발에서 무조건 모델을 직접 학습할 필요는 없다. 기존 모델을 먼저 실행해서 내 문제에 적용 가능한지 확인하고, 필요한 경우에만 데이터를 모아 추가 학습하는 것이 현실적이다.</aside>
+
+
+</section>
+<section class="unit" id="part-2"><h2>GitHub·Hugging Face에서 모델과 코드 찾기</h2><h3>2-1. 어디에서 무엇을 찾아야 하는가?</h3>
+<table>
+<thead>
+<tr>
+<th>플랫폼</th>
+<th>찾을 수 있는 것</th>
+<th>실제 사용 방식</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/">GitHub</a></td>
+<td>모델 구현, 실행 코드, 서비스 템플릿</td>
+<td>README·설치 및 실행 방법을 확인하고 저장소 복제</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/models">Hugging Face Models</a></td>
+<td>사전 학습 모델, 모델 카드, 사용 예시</td>
+<td>태스크·입력 형식·라이선스 확인 후 모델 가져오기</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/datasets">Hugging Face Datasets</a></td>
+<td>학습·평가 데이터셋</td>
+<td>데이터 구조·라벨·이용 조건 확인</td>
+</tr>
+<tr>
+<td><a href="https://www.kaggle.com/">Kaggle</a></td>
+<td>데이터셋, 공개 학습 코드 및 노트북</td>
+<td>데이터 특성 파악 및 학습 흐름 참고</td>
+</tr>
+<tr>
+<td>공식 문서·논문</td>
+<td>권장 실행 방식, 모델의 목적·한계</td>
+<td>모델 이름과 구현의 출처 확인</td>
+</tr>
+</tbody></table>
+<h3>2-2. 검색어 만드는 방법</h3>
+<p>검색은 한국어로 모델 이름만 찾는 것이 아니라 기능, 입력, 실행 환경, 구현 언어를 조합한다.</p>
+<table>
+<thead>
+<tr>
+<th>목적</th>
+<th>검색어 예시</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>이미지 분류 학습</td>
+<td>image classification transfer learning pytorch custom dataset</td>
+</tr>
+<tr>
+<td>내 사진으로 객체 탐지</td>
+<td>object detection custom dataset training python</td>
+</tr>
+<tr>
+<td>목소리 인증</td>
+<td>speaker verification pretrained ECAPA-TDNN inference</td>
+</tr>
+<tr>
+<td>합성음 판별</td>
+<td>audio deepfake detection pretrained model inference</td>
+</tr>
+<tr>
+<td>엑셀 수치 예측</td>
+<td>tabular regression scikit-learn csv example</td>
+</tr>
+<tr>
+<td>모델을 웹에서 실행</td>
+<td>pytorch model inference gradio fastapi example</td>
+</tr>
+</tbody></table>
+<h3>2-3. 가져오기 전에 확인하는 항목</h3>
+<ul>
+<li><input disabled type="checkbox"> 내가 필요한 입력·출력을 해당 모델이 제공하는가?</li>
+<li><input disabled type="checkbox"> 사전 학습 가중치와 추론 코드가 실제로 제공되는가?</li>
+<li><input disabled type="checkbox"> 설치 방법과 실행 예시가 있는가?</li>
+<li><input disabled type="checkbox"> 모델·코드·데이터의 라이선스가 사용 목적에 적합한가?</li>
+<li><input disabled type="checkbox"> Python 버전, CPU/GPU 요구사항, 메모리가 내 환경에 맞는가?</li>
+<li><input disabled type="checkbox"> 프로젝트가 의존하는 패키지와 모델 파일의 출처를 신뢰할 수 있는가?</li>
+<li><input disabled type="checkbox"> 관련 이슈와 알려진 한계를 확인했는가?</li>
+</ul>
+<p>코드 라이선스와 가중치 라이선스는 서로 다를 수 있다. 출처가 불분명한 실행 파일·설치 스크립트·모델 파일을 무조건 실행하지 않는다.</p>
+<h3>2-4. Codex를 통한 모델 후보 비교</h3>
+<div class="prompt"><b>요청 예시</b><ol><li>나는 [입력 데이터]를 활용해 [원하는 결과]를 제공하는 기능을 만들고 싶다.</li><li>GitHub와 Hugging Face의 실제 모델을 후보로 조사해라.</li><li>- 내 기능과 맞는 이유 - 입력·출력 형식 - 가중치 제공 여부와 실행 예시 - 라이선스 및 사용 제한 - CPU/GPU 요구사항 - 학습이 필요한지 여부 - 가장 간단한 실행 방법 을 비교해라.</li><li>출처 링크를 포함하고 확인하지 못한 내용은 확인되지 않았다고 표시해라.</li><li>아직 임의로 설치하거나 실행하지 말고 먼저 후보를 추천해라.</li></ol></div>
+
+<p>강의 중 실제 검색 결과를 열어 README 또는 모델 카드를 읽고, Codex 설명이 원문과 일치하는지 확인한다.</p>
+</section>
+<section class="unit" id="part-3"><h2>가져온 모델을 실제로 실행하기</h2><h3>3-1. 모델을 구성하는 요소</h3>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>모델 구조</td>
+<td>입력에서 어떤 계산을 하는지 정의</td>
+</tr>
+<tr>
+<td>가중치·체크포인트</td>
+<td>학습된 파라미터</td>
+</tr>
+<tr>
+<td>전처리</td>
+<td>데이터 크기, 샘플링률, 정규화 등 모델에 맞게 변환</td>
+</tr>
+<tr>
+<td>추론 코드</td>
+<td>새로운 데이터를 모델에 넣어 결과 추출</td>
+</tr>
+<tr>
+<td>후처리</td>
+<td>점수·벡터·클래스를 실제 기능에서 쓰는 값으로 변환</td>
+</tr>
+<tr>
+<td>런타임·라이브러리</td>
+<td>PyTorch, TensorFlow, ONNX Runtime 등 모델 실행 환경</td>
+</tr>
+</tbody></table>
+<figure class="diagram mermaid-figure">
+<figcaption>모델을 구성하는 요소</figcaption>
+<div class="mermaid-scroll" tabindex="0" role="region" aria-label="모델을 구성하는 요소 다이어그램">
+<img src="../assets/diagrams/diagram-2-2.svg" alt="모델을 구성하는 요소 다이어그램" width="222" height="486" loading="lazy" decoding="async">
+</div>
+<div class="mermaid-controls"><a href="../assets/diagrams/diagram-2-2.svg" target="_blank" rel="noopener">다이어그램 크게 보기 ↗</a></div>
+<details><summary>Notion Mermaid 원문</summary><pre><code class="language-mermaid">flowchart LR
+ A["사용자 데이터"] --&gt; B["전처리"]
+ B --&gt; C["모델 구조 + 가중치"]
+ C --&gt; D["출력값"]
+ D --&gt; E["결과 해석·후처리"]
+ E --&gt; F["실제 사용 가능한 결과"]</code></pre></details>
+</figure><p>가중치 파일만 다운로드하면 끝나는 것이 아니다. 학습 당시의 전처리, 입력 형식 및 클래스 순서를 맞춰야 제대로 예측한다.</p>
+<h3>3-2. 실행 절차</h3>
+<ol>
+<li>저장소 또는 모델 카드의 실행 예시 확인.</li>
+<li>별도의 프로젝트 폴더와 Python 가상환경 준비.</li>
+<li>필요한 라이브러리 및 가중치 설치·다운로드.</li>
+<li>원본 예시 데이터를 사용해 추론 성공 여부 확인.</li>
+<li>직접 준비한 데이터로 입력을 바꿔 재실행.</li>
+<li>출력값의 의미, 오류 및 속도 측정.</li>
+<li>재현 가능한 실행 명령과 의존성 기록.</li>
+</ol>
+<pre><code class="language-bash"># GitHub 저장소를 가져오는 일반적인 예시
+git clone &lt;저장소 URL&gt;
+cd &lt;프로젝트 폴더&gt;
+python -m venv .venv
+# 운영체제에 맞게 가상환경을 활성화한 후
+python -m pip install -r requirements.txt
+# 실제 실행 명령은 README에 따라 선택
+</code></pre>
+<p>위 명령은 일반적인 구성의 예시이며, 모든 저장소에 requirements.txt가 있는 것은 아니다. 프로젝트가 사용하는 설치 절차를 먼저 읽는다.</p>
+</section>
+<section class="unit" id="part-4"><h2>실제 사례 — isFam의 AI 기능 설계</h2><h3>4-1. 문제를 AI 기술로 바꾸는 과정</h3>
+<p>isFam(이스팸)은 가족을 사칭하는 음성과 보이스피싱 위험을 판단하는 서비스를 목표로 한다. 가족의 목소리와 비교하는 것, 음성이 합성됐는지를 판별하는 것은 서로 다른 AI 문제다.</p>
+<table>
+<thead>
+<tr>
+<th>요구사항</th>
+<th>필요한 기술</th>
+<th>모델·방식</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>등록한 가족의 목소리와 비교</td>
+<td>Speaker Verification</td>
+<td>ECAPA-TDNN 계열</td>
+</tr>
+<tr>
+<td>녹음 음성이 합성음인지 분석</td>
+<td>Audio Deepfake Detection</td>
+<td>Wav2Vec2 기반 분류 모델</td>
+</tr>
+<tr>
+<td>모바일에서 바로 비교</td>
+<td>온디바이스 추론</td>
+<td>ONNX 등 모바일 실행 가능 형식 검토</td>
+</tr>
+<tr>
+<td>별도 모델 서버에서 분석</td>
+<td>모델 추론 API</td>
+<td>FastAPI, ONNX Runtime 등</td>
+</tr>
+<tr>
+<td>결과를 사용자에게 표시</td>
+<td>서비스 판단 로직 및 UI</td>
+<td>SAFE / CAUTION / DANGER 등의 상태</td>
+</tr>
+</tbody></table>
+<figure class="diagram mermaid-figure">
+<figcaption>isFam 설계 사례 · 가족 음성 비교와 합성음 탐지</figcaption>
+<div class="mermaid-scroll" tabindex="0" role="region" aria-label="문제를 AI 기술로 바꾸는 과정 다이어그램">
+<img src="../assets/diagrams/diagram-2-3.svg" alt="문제를 AI 기술로 바꾸는 과정 다이어그램" width="414" height="486" loading="lazy" decoding="async">
+</div>
+<div class="mermaid-controls"><a href="../assets/diagrams/diagram-2-3.svg" target="_blank" rel="noopener">다이어그램 크게 보기 ↗</a></div>
+<details><summary>Notion Mermaid 원문</summary><pre><code class="language-mermaid">flowchart TB
+ R["가족 음성 등록"] --&gt; E["화자 임베딩 추출"]
+ E --&gt; DB["등록된 기준 임베딩"]
+ U["분석 대상 음성"] --&gt; P["음성 전처리"]
+ P --&gt; V["화자 검증 모델"]
+ DB --&gt; V
+ P --&gt; D["합성 음성 탐지 모델"]
+ V --&gt; J["비교 점수·탐지 점수 기반 판단"]
+ D --&gt; J
+ J --&gt; S["상태 및 주의 안내"]</code></pre></details>
+</figure><h3>4-2. 가족 음성 등록과 모델 재학습의 차이</h3>
+<table>
+<thead>
+<tr>
+<th>가족 음성 등록(Enrollment)</th>
+<th>모델 파인튜닝</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>사전 학습된 모델로 등록 음성의 특징 벡터 추출</td>
+<td>추가 학습 데이터로 모델 내부 가중치 변경</td>
+</tr>
+<tr>
+<td>등록된 벡터를 기준으로 새로운 음성과 비교</td>
+<td>새로운 조건에서의 분류·검증 성능 개선 목적</td>
+</tr>
+<tr>
+<td>가족이 추가될 때마다 반드시 모델을 재학습할 필요 없음</td>
+<td>학습 환경·데이터·평가 과정 필요</td>
+</tr>
+</tbody></table>
+<p>실무에서 개인별 음성 등록을 위해 매번 큰 모델을 학습시키는 방식은 기본 선택이 아니다. 임베딩을 추출하고 비교하는 방식으로 먼저 해결할 수 있는지 검토한다.</p>
+<h3>4-3. 왜 모델을 분리하고 온디바이스와 서버를 나누는가?</h3>
+<table>
+<thead>
+<tr>
+<th>고려 요소</th>
+<th>기기 내 실행</th>
+<th>서버 실행</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>반응 속도</td>
+<td>네트워크 왕복 없이 처리 가능</td>
+<td>네트워크·서버 대기 시간 고려</td>
+</tr>
+<tr>
+<td>개인정보</td>
+<td>원본 데이터를 기기 밖으로 보내지 않는 구조 가능</td>
+<td>전송·보관 정책 필요</td>
+</tr>
+<tr>
+<td>모델 크기</td>
+<td>모바일 메모리와 연산량 제약</td>
+<td>상대적으로 큰 모델 운용 가능</td>
+</tr>
+<tr>
+<td>모델 관리</td>
+<td>앱 업데이트 또는 별도 모델 배포 고려</td>
+<td>서버에서 모델 업데이트 가능</td>
+</tr>
+</tbody></table>
+<p>isFam의 MVP 기술 방향은 Android 중심의 화자 검증과 서버 기반 딥보이스 탐지다. 실제 시연에서는 강사가 가진 코드·화면을 사용해 모델 탐색, 실행, 입력 처리, 서비스 결과 연결 방식을 보여준다. 검증되지 않은 성능 수치나 실제 완료 여부를 임의로 설명하지 않는다.</p>
+<h3>4-4. 실제 코드에서 함께 확인할 것</h3>
+<ul>
+<li>모델을 어디에서 가져왔는가?</li>
+<li>가중치와 추론 코드는 어느 파일에 있는가?</li>
+<li>녹음 데이터는 어느 단계에서 처리되는가?</li>
+<li>화자 비교 점수와 합성음 판별 결과는 어떤 값으로 반환되는가?</li>
+<li>모델 출력이 사용자에게 보여주는 상태로 어떻게 변환되는가?</li>
+<li>모델을 변경할 경우 앱 전체를 다시 만들 필요가 있는가?</li>
+<li>분석 실패와 낮은 확신을 어떻게 표시할 것인가?</li>
+</ul>
+<p>음성 모델은 오탐·미탐이 발생할 수 있으므로 모델이 정상이라고 판단했다고 해서 실제 가족임을 확정하거나 안전을 보장하지 않는다. 분석 실패는 별도 상태로 처리하며, 동의 없이 음성 데이터를 다른 학습에 이용하지 않는다.</p>
+</section>
+<section class="unit" id="part-5"><h2>이미지 분류 모델과 전이학습</h2><div class="diagram"><figcaption>어떤 데이터로 무엇을 결정하나요?</figcaption><div class="variants"><article><h4>학습</h4><div class="nodes"><span>학습 셋</span><i aria-hidden="true">→</i><span>가중치 갱신</span></div></article><article><h4>검증</h4><div class="nodes"><span>검증 셋</span><i aria-hidden="true">→</i><span>저장할 모델 선택</span></div></article><article><h4>테스트</h4><div class="nodes"><span>테스트 셋</span><i aria-hidden="true">→</i><span>최종 평가</span></div></article></div></div><h3>5-1. 이미지 분류의 목적</h3>
+<p>이미지 분류 모델은 입력 이미지에서 미리 정의된 종류를 판단합니다. 연구 대상 물체 A/B, 정상·불량 제품, 실험 이미지 유형 등이 예시입니다.</p>
+<h3>5-2. 데이터 준비</h3>
+<div class="file-tree"><div>image-project/</div><div>├── data/</div><div>│   ├── class_a/</div><div>│   └── class_b/</div><div>├── train.py</div><div>├── evaluate.py</div><div>├── infer.py</div><div>├── artifacts/</div><div>└── requirements.txt</div></div>
+
+<table>
+<thead>
+<tr>
+<th>준비 단계</th>
+<th>확인 항목</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>클래스 정의</td>
+<td>분류할 종류가 명확한가?</td>
+</tr>
+<tr>
+<td>이미지 수집</td>
+<td>서로 다른 조건의 사진이 확보됐는가?</td>
+</tr>
+<tr>
+<td>라벨링</td>
+<td>폴더 또는 라벨 파일과 정답이 일치하는가?</td>
+</tr>
+<tr>
+<td>데이터 검사</td>
+<td>중복, 손상 이미지, 잘못된 라벨이 있는가?</td>
+</tr>
+<tr>
+<td>데이터 분리</td>
+<td>학습·검증·테스트가 겹치지 않는가?</td>
+</tr>
+</tbody></table>
+<p>같은 물체를 연속 촬영한 이미지가 학습과 테스트에 각각 들어가면 실제보다 성능이 높게 측정될 수 있다. 같은 대상·촬영 세션 단위로 묶어서 분리하는 등 데이터 특성에 맞는 방법을 선택한다. 데이터 개수에 따라 데이터 분할 비율을 조정하며, 70/15/15는 설명용 예시다.</p>
+<h3>5-3. 전이학습 과정</h3>
+<figure class="diagram mermaid-figure">
+<figcaption>전이학습 과정</figcaption>
+<div class="mermaid-scroll" tabindex="0" role="region" aria-label="전이학습 과정 다이어그램">
+<img src="../assets/diagrams/diagram-2-4.svg" alt="전이학습 과정 다이어그램" width="275" height="673" loading="lazy" decoding="async">
+</div>
+<div class="mermaid-controls"><a href="../assets/diagrams/diagram-2-4.svg" target="_blank" rel="noopener">다이어그램 크게 보기 ↗</a></div>
+<details><summary>Notion Mermaid 원문</summary><pre><code class="language-mermaid">flowchart TB
+ A["분류할 이미지 수집·라벨링"] --&gt; B["Train / Validation / Test 분리"]
+ B --&gt; C["사전 학습 CNN 가져오기"]
+ C --&gt; D["분류층 변경 및 필요한 층 학습"]
+ D --&gt; E["검증 데이터로 모델 선택"]
+ E --&gt; F["별도 테스트 데이터 평가"]
+ F --&gt; G["모델·클래스 목록 저장"]
+ G --&gt; H["새 이미지로 추론"]</code></pre></details>
+</figure><table>
+<thead>
+<tr>
+<th>설정값</th>
+<th>실무에서 알아야 할 의미</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Epoch</td>
+<td>학습 데이터를 몇 번 반복할지</td>
+</tr>
+<tr>
+<td>Batch size</td>
+<td>한 번에 처리하는 데이터 수</td>
+</tr>
+<tr>
+<td>Learning rate</td>
+<td>가중치를 조정하는 크기</td>
+</tr>
+<tr>
+<td>이미지 크기</td>
+<td>모델이 기대하는 입력 해상도</td>
+</tr>
+<tr>
+<td>동결(Freeze)</td>
+<td>기존 가중치의 일부를 변경하지 않음</td>
+</tr>
+<tr>
+<td>데이터 증강</td>
+<td>회전·밝기 조정 등 현실적인 변형을 학습에 추가</td>
+</tr>
+</tbody></table>
+<p>CNN 이론은 재설명하지 않는다. 사전 학습 가중치를 활용해 분류층을 교체하고, 먼저 일부 층만 학습하는 모습을 보여준 후 필요할 때 추가로 조정한다. 데이터에 의미상 부적절한 증강은 사용하지 않는다.</p>
+<h3>5-4. 학습 후 확인할 결과</h3>
+<table>
+<thead>
+<tr>
+<th>지표</th>
+<th>보는 이유</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Train / Validation loss</td>
+<td>학습이 진행되는지, 과적합이 발생하는지 확인</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td>전체 예측 중 맞힌 비율</td>
+</tr>
+<tr>
+<td>Precision / Recall / F1</td>
+<td>특정 클래스를 과도하게 예측하거나 놓치는지 확인</td>
+</tr>
+<tr>
+<td>Confusion matrix</td>
+<td>어떤 클래스를 서로 헷갈리는지 확인</td>
+</tr>
+<tr>
+<td>새로운 이미지 결과</td>
+<td>학습 때 보지 못한 입력에도 동작하는지 확인</td>
+</tr>
+</tbody></table>
+<p>기존 모델 또는 학습 이전 기준 모델과 같은 평가 데이터에서 비교한다. 학습·검증 곡선을 보면서 학습 횟수를 늘리는 것만으로 해결되지 않는 경우를 확인한다.</p>
+</section>
+<section class="unit" id="part-6"><h2>엑셀 데이터 기반 예측 모델</h2><div class="diagram"><figcaption>수율 예측 예시</figcaption><div class="variants"><article><h4>입력 X</h4><div class="nodes"><span>온도 · 시간 · 재료 유형</span><i aria-hidden="true">→</i><span>전처리 + 모델</span></div></article><article><h4>정답 y</h4><div class="nodes"><span>실제 수율</span><i aria-hidden="true">→</i><span>학습 및 평가</span></div></article><article><h4>추론</h4><div class="nodes"><span>새 실험 조건</span><i aria-hidden="true">→</i><span>예상 수율</span></div></article></div></div><h3>6-1. 중요한 차이: 엑셀을 읽는 것과 엑셀로 학습하는 것</h3>
+<table>
+<thead>
+<tr>
+<th>작업</th>
+<th>방식</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>엑셀 표 정리, 합계, 필터</td>
+<td>pandas·일반 프로그램</td>
+</tr>
+<tr>
+<td>실험 데이터에서 결과 범주 분류</td>
+<td>분류 모델</td>
+</tr>
+<tr>
+<td>관측된 조건으로 수치 결과 예측</td>
+<td>회귀 모델</td>
+</tr>
+<tr>
+<td>데이터에서 유사한 그룹 발견</td>
+<td>군집화</td>
+</tr>
+<tr>
+<td>시간 순서에 따라 미래 값 예측</td>
+<td>시계열 예측 및 시간 기반 검증</td>
+</tr>
+</tbody></table>
+<p>엑셀이라고 해서 반드시 CNN이나 딥러닝을 사용할 필요는 없다. 목적 변수와 측정 변수가 표로 정리된 데이터라면 일반적인 머신러닝이 더 간단하고 좋은 출발점이다.</p>
+<h3>6-2. 예시 데이터 구조</h3>
+<p>예시: 실험 조건에 따라 수율을 예측하는 회귀 문제(아래 값은 설명용 가상 데이터).</p>
+<table>
+<thead>
+<tr>
+<th>temperature</th>
+<th>duration</th>
+<th>material_type</th>
+<th>yield</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>60</td>
+<td>15</td>
+<td>A</td>
+<td>71</td>
+</tr>
+<tr>
+<td>70</td>
+<td>20</td>
+<td>A</td>
+<td>81</td>
+</tr>
+<tr>
+<td>65</td>
+<td>25</td>
+<td>B</td>
+<td>76</td>
+</tr>
+<tr>
+<td>80</td>
+<td>20</td>
+<td>B</td>
+<td>88</td>
+</tr>
+</tbody></table>
+<ul>
+<li>입력(Features): temperature, duration, material_type</li>
+<li>정답(Target): yield</li>
+<li>결과: 새로운 실험 조건에서 예상 수율을 추론하는 모델.</li>
+<li>위 표는 구조 설명용이며 실제 학습에는 더 충분하고 대표성 있는 관측 데이터가 필요하다.</li>
+</ul>
+<h3>6-3. 학습 흐름</h3>
+<figure class="diagram mermaid-figure">
+<figcaption>학습 흐름</figcaption>
+<div class="mermaid-scroll" tabindex="0" role="region" aria-label="학습 흐름 다이어그램">
+<img src="../assets/diagrams/diagram-2-5.svg" alt="학습 흐름 다이어그램" width="245" height="654" loading="lazy" decoding="async">
+</div>
+<div class="mermaid-controls"><a href="../assets/diagrams/diagram-2-5.svg" target="_blank" rel="noopener">다이어그램 크게 보기 ↗</a></div>
+<details><summary>Notion Mermaid 원문</summary><pre><code class="language-mermaid">flowchart LR
+ A["Excel / CSV"] --&gt; B["열·결측치·값 검사"]
+ B --&gt; C["입력 변수 X / 정답 y 분리"]
+ C --&gt; D["학습·평가 데이터 분리"]
+ D --&gt; E["전처리 + 모델 학습"]
+ E --&gt; F["기준 모델과 성능 비교"]
+ F --&gt; G["전처리 포함 모델 저장"]
+ G --&gt; H["새 행 값으로 예측"]</code></pre></details>
+</figure><table>
+<thead>
+<tr>
+<th>목적</th>
+<th>대안 모델</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>기준 성능 비교</td>
+<td>평균 예측, 선형 회귀, 로지스틱 회귀</td>
+</tr>
+<tr>
+<td>범주 판단</td>
+<td>Random Forest Classifier, Gradient Boosting</td>
+</tr>
+<tr>
+<td>수치 예측</td>
+<td>Random Forest Regressor, Gradient Boosting</td>
+</tr>
+<tr>
+<td>범주형 변수가 많은 정형 데이터</td>
+<td>CatBoost 등도 후보</td>
+</tr>
+</tbody></table>
+<p>전처리는 학습 데이터로만 맞춘 후 검증·테스트 데이터에 동일하게 적용한다. 정답이 들어 있는 열이나 결과 이후에만 알 수 있는 데이터가 입력에 포함되는 데이터 누출을 방지한다. 같은 실험군은 그룹 단위 분리, 시간순 실험은 시간 기반 분리를 검토한다.</p>
+<h3>6-4. 결과 검증</h3>
+<table>
+<thead>
+<tr>
+<th>문제</th>
+<th>확인 지표</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>수치 예측</td>
+<td>MAE(평균 절대 오차), RMSE, R²</td>
+</tr>
+<tr>
+<td>범주 예측</td>
+<td>Accuracy, F1, Confusion matrix</td>
+</tr>
+<tr>
+<td>공통</td>
+<td>기준 모델 대비 개선, 독립 평가 데이터, 잘못된 예측 사례</td>
+</tr>
+</tbody></table>
+<p>예시: 수율 예측 문제에서 MAE가 3이면 평균적으로 실제 값과 약 3 단위 차이가 난다는 뜻이다. 실제 실험 결과를 보장하는 수치가 아니므로 데이터 범위를 벗어난 입력 및 모델 한계도 함께 표시한다.</p>
+</section>
+<section class="unit" id="part-7"><h2>학습된 모델을 서비스에 연결하기</h2><div class="diagram"><figcaption>서비스에서 확인할 입력과 결과</figcaption><div class="variants"><article><h4>정상 입력</h4><div class="nodes"><span>형식 확인</span><i aria-hidden="true">→</i><span>저장된 모델로 추론</span><i aria-hidden="true">→</i><span>결과 표시</span></div></article><article><h4>형식 오류 · 빈 입력</h4><div class="nodes"><span>입력 검사에서 중단</span><i aria-hidden="true">→</i><span>오류 이유 표시</span></div></article><article><h4>분석 실패</h4><div class="nodes"><span>실패 응답</span><i aria-hidden="true">→</i><span>사용자에게 실패 상태 안내</span></div></article></div></div><h3>7-1. 학습 코드와 사용자 기능을 분리한다</h3>
+<figure class="diagram mermaid-figure">
+<figcaption>학습 작업의 산출물이 서비스의 입력으로 연결됩니다.</figcaption>
+<div class="mermaid-scroll" tabindex="0" role="region" aria-label="학습 코드와 사용자 기능을 분리한다 다이어그램">
+<img src="../assets/diagrams/diagram-2-6.svg" alt="학습 코드와 사용자 기능을 분리한다 다이어그램" width="495" height="470" loading="lazy" decoding="async">
+</div>
+<div class="mermaid-controls"><a href="../assets/diagrams/diagram-2-6.svg" target="_blank" rel="noopener">다이어그램 크게 보기 ↗</a></div>
+<details><summary>Notion Mermaid 원문</summary><pre><code class="language-mermaid">flowchart TB
+ subgraph Training["학습 작업 — 개발 환경"]
+ A["데이터"] --&gt; B["train.py"]
+ B --&gt; C["학습된 모델 + 전처리 설정"]
+ end
+ subgraph Runtime["서비스 작동 — 사용자 환경"]
+ D["사용자 입력"] --&gt; E["predict()"]
+ E --&gt; F["결과 반환"]
+ end
+ C --&gt; E</code></pre></details>
+</figure><p>사용자가 분석 버튼을 누를 때마다 학습시키는 것이 아니라, 미리 학습된 모델을 로드하고 입력 데이터에 대한 추론을 수행하는 구조가 기본이다.</p>
+<h3>7-2. 어떤 형태로 만들 것인가?</h3>
+<table>
+<thead>
+<tr>
+<th>목표</th>
+<th>선택할 방식</th>
+<th>예시</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>내 컴퓨터에서 파일 분석</td>
+<td>CLI 또는 Python GUI</td>
+<td>이미지 폴더 자동 분류</td>
+</tr>
+<tr>
+<td>모델 성능을 웹에서 바로 확인</td>
+<td>Gradio 또는 Streamlit</td>
+<td>이미지 확대·업로드·분석 결과 표시</td>
+</tr>
+<tr>
+<td>직접 디자인한 웹사이트</td>
+<td>프론트엔드 + 모델 API</td>
+<td>FastAPI에 파일을 전달하고 JSON 반환</td>
+</tr>
+<tr>
+<td>반복적인 실험 업무 자동화</td>
+<td>Python 스크립트 + 스케줄러</td>
+<td>새 Excel 파일 처리 후 결과 저장</td>
+</tr>
+<tr>
+<td>다른 PC에서 프로그램 실행</td>
+<td>실행 파일 패키징 등 검토</td>
+<td>PyInstaller 등; 모델과 라이브러리 포함 확인</td>
+</tr>
+<tr>
+<td>스마트폰 카메라·마이크로 분석</td>
+<td>앱 + 서버 API 또는 모바일 런타임</td>
+<td>Android + ONNX Runtime 등</td>
+</tr>
+</tbody></table>
+<p>간단한 연구 데모라면 DB·회원가입·별도 프론트엔드 없이 모델과 UI를 연결하는 방법부터 사용한다. 실제 서비스로 확장할 때만 필요한 기능을 추가한다.</p>
+<h3>7-3. 최소 연결 예시</h3>
+<pre><code class="language-py"># 개념 예시: 실제 모델·전처리 구현은 선택한 모델에 맞게 작성
+model = load_model()
+
+def predict(user_input):
+    processed = preprocess(user_input)
+    output = run_inference(model, processed)
+    return postprocess(output)
+</code></pre>
+<figure class="diagram mermaid-figure">
+<figcaption>API 요청 순서</figcaption>
+<div class="mermaid-scroll" tabindex="0" role="region" aria-label="최소 연결 예시 다이어그램">
+<img src="../assets/diagrams/diagram-2-7.svg" alt="최소 연결 예시 다이어그램" width="598" height="392" loading="lazy" decoding="async">
+</div>
+<div class="mermaid-controls"><a href="../assets/diagrams/diagram-2-7.svg" target="_blank" rel="noopener">다이어그램 크게 보기 ↗</a></div>
+<details><summary>Notion Mermaid 원문</summary><pre><code class="language-mermaid">sequenceDiagram
+ participant U as 사용자
+ participant W as 웹 화면
+ participant S as 모델 API
+ participant M as 모델
+ U-&gt;&gt;W: 이미지·음성·정형 데이터 입력
+ W-&gt;&gt;S: 분석 요청
+ S-&gt;&gt;M: 전처리 및 추론 요청
+ M--&gt;&gt;S: 예측 결과
+ S--&gt;&gt;W: 결과 JSON
+ W--&gt;&gt;U: 예측값 및 오류·주의 안내</code></pre></details>
+</figure><h3>7-4. 모델 파일을 다른 환경으로 옮길 때</h3>
+<table>
+<thead>
+<tr>
+<th>형식</th>
+<th>고려 사항</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PyTorch 체크포인트</td>
+<td>모델 구조·가중치·전처리 호환 확인</td>
+</tr>
+<tr>
+<td>ONNX</td>
+<td>변환 전후 결과 비교, 연산자 및 런타임 호환 확인</td>
+</tr>
+<tr>
+<td>scikit-learn 모델 파일</td>
+<td>전처리 파이프라인·라이브러리 버전 일치, 신뢰 가능한 파일만 역직렬화</td>
+</tr>
+</tbody></table>
+<p>모델 변환은 모든 환경에서 반드시 필요한 것은 아니다. 원래 환경에서 추론이 정상인지 확인하고, 모바일 또는 배포 환경에서 필요한 경우 변환한다. 변환·경량화 후에는 같은 입력으로 원본 모델과 출력 오차를 비교한다.</p>
+</section>
+<section class="unit" id="part-8"><h2>AI 모델 개발 중 발생하는 문제와 해결 방법</h2><table>
+<thead>
+<tr>
+<th>실제 문제</th>
+<th>먼저 확인할 것</th>
+<th>Codex에 요청할 작업</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>모델 설치가 안 됨</td>
+<td>Python·패키지·시스템 버전</td>
+<td>의존성 충돌 분석 및 격리 환경 구성</td>
+</tr>
+<tr>
+<td>입력 형식 오류</td>
+<td>이미지 크기, 채널, 샘플링률, 열 이름</td>
+<td>모델의 요구사항과 입력 타입 분석</td>
+</tr>
+<tr>
+<td>학습 성능이 낮음</td>
+<td>라벨·데이터 개수·클래스 분포</td>
+<td>오류 사례 및 데이터 품질 조사</td>
+</tr>
+<tr>
+<td>학습은 잘되는데 새 데이터에 실패</td>
+<td>과적합, 데이터 누출, 환경 차이</td>
+<td>분할 검증 및 실제 입력 평가</td>
+</tr>
+<tr>
+<td>학습 중 메모리 부족</td>
+<td>모델 크기, batch size, 입력 크기</td>
+<td>작은 모델·배치 등 대안 검토</td>
+</tr>
+<tr>
+<td>서비스에서는 예측값이 다름</td>
+<td>전처리·모델 버전·클래스 매핑</td>
+<td>학습·추론 환경을 비교하고 동일 입력 테스트</td>
+</tr>
+<tr>
+<td>실행 파일을 다른 PC에서 못 실행</td>
+<td>OS, 모델 경로, 외부 의존성</td>
+<td>새 환경에서 재현 테스트 및 패키징 수정</td>
+</tr>
+</tbody></table>
+<h3>최소 실무 원칙</h3>
+<ul>
+<li>원본 데이터는 변경하지 않고 복사본으로 처리한다.</li>
+<li>학습과 테스트에 사용한 데이터를 구분하고 기록한다.</li>
+<li>환자 정보, 연구기밀, 얼굴, 음성 등 민감한 데이터를 외부 AI 서비스에 올리기 전 허가 및 정책을 확인한다.</li>
+<li>모델이 반환하는 확률 또는 점수는 항상 현실에서의 정확한 확신도를 뜻하지 않는다.</li>
+<li>README에 실행 방법과 모델 버전을 남기고, 실제 사용 조건에서 재검증한다.</li>
+</ul>
+</section>
+<section class="unit" id="check"><h2>강의 핵심 정리</h2><table>
+<thead>
+<tr>
+<th>주제</th>
+<th>목표</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>기존 AI 모델 실행</td>
+<td>GitHub 또는 Hugging Face에서 가져온 모델을 내 입력으로 실행</td>
+</tr>
+<tr>
+<td>이미지 분류 모델</td>
+<td>자체 이미지 데이터로 전이학습하고 새 이미지 분류</td>
+</tr>
+<tr>
+<td>엑셀 예측 모델</td>
+<td>자체 표 데이터로 분류 또는 회귀 모델 학습</td>
+</tr>
+<tr>
+<td>모델 평가 기록</td>
+<td>성능 수치 및 잘못된 예측 사례 확인</td>
+</tr>
+<tr>
+<td>간단한 서비스 화면·실행 코드</td>
+<td>모델을 입력·출력 기능에 연결해 사용</td>
+</tr>
+<tr>
+<td>실행 문서</td>
+<td>설치, 학습, 평가, 추론, 모델 연결 방법 기록</td>
+</tr>
+</tbody></table>
+<ul>
+<li>내가 만들려는 기능에 맞는 AI 모델 종류를 결정할 수 있다.</li>
+<li>GitHub·Hugging Face 모델의 사용 방법과 조건을 확인할 수 있다.</li>
+<li>기존 모델을 가져와 내 데이터로 실행할 수 있다.</li>
+<li>추가 학습이 필요한지 판단할 수 있다.</li>
+<li>이미지 및 엑셀 데이터 학습을 AI 코딩 도구로 진행할 수 있다.</li>
+<li>학습 결과가 실제로 개선됐는지 확인할 수 있다.</li>
+<li>학습된 모델을 실제 사용 가능한 웹·프로그램·루틴으로 연결할 수 있다.</li>
+<li>isFam을 예로 서로 다른 모델의 역할과 통합 구조를 설명할 수 있다.</li>
+</ul>
+</section>
+<section class="unit" id="prep"><h2>강의 준비 자료</h2><table>
+<thead>
+<tr>
+<th>강사 준비</th>
+<th>수강생 준비</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>isFam의 공개 가능한 코드·아키텍처·화면</td>
+<td>분석해 보고 싶은 이미지 또는 엑셀 데이터(선택)</td>
+</tr>
+<tr>
+<td>작은 이미지 학습 예제 및 정형 데이터 예제</td>
+<td>1회차에서 구축한 개발 환경</td>
+</tr>
+<tr>
+<td>추론이 가능한 사전 학습 모델 후보</td>
+<td>만들고 싶은 기능과 원하는 입력·출력</td>
+</tr>
+<tr>
+<td>학습 결과와 실행 샘플 또는 시연용 백업</td>
+<td>데이터 사용 권한 확인</td>
+</tr>
+</tbody></table>
+<p>세부 모델과 데이터셋, 실행 명령은 수강생의 관심 분야 및 컴퓨터 환경에 맞춰 추후 확정한다. 실제 시연 전에 모델 실행 및 학습을 검증하고, 시간이 오래 걸리는 경우를 대비해 학습 완료 파일도 준비한다.</p>
+</section>
+<section class="unit" id="next"><h2>다음 회차 연결</h2><p>2회차에서 얻은 모델·추론 코드가 실제 프로젝트의 어떤 기능으로 사용될지 결정할 수 있다. 3회차에서는 주호가 실제로 하는 아이디어 논의, 조사, 요구사항 정의, Notion 기획 문서 작성, 개발 설계 및 Codex를 활용한 구현·검증 흐름을 사례 중심으로 보여준다.</p>
+<p><a href="03.html">3회차 · 실제 기획 및 개발 설계 →</a></p>
+</section>
+</article></div>
+</main>
+<footer><div class="wrap"><a href="01.html">← 1회차</a><a href="#main">맨 위로 ↑</a></div></footer>
+</body></html>
