@@ -253,3 +253,23 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}footer
  .mermaid-scroll img{max-width:100%;height:auto}
  .mermaid-controls,.mermaid-figure details{display:none}
 }
+
+.swagger-example figure {
+  margin: 1rem 0 1.5rem;
+}
+
+.swagger-example figcaption {
+  margin-bottom: .5rem;
+}
+
+.swagger-example figure a {
+  display: block;
+}
+
+.swagger-example img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #b9c4d3;
+  border-radius: .5rem;
+}

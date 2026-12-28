@@ -643,6 +643,18 @@
 }
 </code></pre>
 <p>위 응답은 설명을 위한 가상 값이다. 모델 점수는 정확도를 보장하는 값이 아니다.</p>
+<section class="swagger-example" aria-labelledby="swagger-example-title">
+<h4 id="swagger-example-title">Swagger UI에서 같은 요청 확인하기</h4>
+<p>FastAPI가 제공하는 Swagger UI에서 요청에 필요한 입력과 서버가 돌려준 응답을 확인할 수 있다. 아래는 예제 서버에 파일을 보내고 응답을 받은 화면이다. 분류값과 점수는 설명용으로 고정했다. <a href="https://fastapi.tiangolo.com/tutorial/first-steps/#interactive-api-docs">FastAPI 공식 문서</a></p>
+<figure>
+<figcaption><strong>1. 요청</strong> — <code>POST /analyze</code>의 <code>image</code> 필드에 파일을 첨부한다. <strong>Execute</strong>는 파일을 서버로 전송한다.</figcaption>
+<a href="../assets/examples/swagger-analyze-request.png" aria-label="Swagger UI 요청 화면 원본 보기"><img src="../assets/examples/swagger-analyze-request.png" alt="POST /analyze에 example.png를 첨부한 Swagger UI와 Execute 버튼" width="1416" height="714" loading="lazy" decoding="async"></a>
+</figure>
+<figure>
+<figcaption><strong>2. 응답</strong> — <code>200</code>은 요청 처리 성공을 뜻한다. <strong>Response body</strong>에서 JSON의 <code>label</code>과 <code>score</code>를 확인한다.</figcaption>
+<a href="../assets/examples/swagger-analyze-response.png" aria-label="Swagger UI 응답 화면 원본 보기"><img src="../assets/examples/swagger-analyze-response.png" alt="HTTP 200과 apple 분류값 및 0.98 점수를 표시한 Swagger UI 응답" width="1353" height="398" loading="lazy" decoding="async"></a>
+</figure>
+</section>
 <h4>HTTP 메서드 및 상태 코드</h4>
 <table>
 <thead>
@@ -764,7 +776,7 @@
 <li><code>localhost</code>에서 작동하는 것과 외부에서 접속할 수 있는 배포 환경은 다르다.</li>
 <li>CORS: 브라우저가 서로 다른 출처(프로토콜·호스트·포트 조합)의 요청을 제한하는 정책. 프론트엔드에서 API 호출이 막히면 서버의 허용 출처 설정을 확인한다. 무조건 모든 출처를 허용하지 않는다.</li>
 </ul>
-<p><b>실제 시연:</b> 브라우저 개발자 도구의 Network를 열고 버튼을 눌러 Request URL, Method, Status, Response를 확인한다. Console에서 화면 오류를 확인하고 필요한 경우 서버 터미널 로그와 대조한다.</p>
+<p><b>개발자 도구 활용:</b> Network는 Request URL, Method, Status, Response를 확인하는 데 사용한다. Console은 화면 오류를 확인하고 서버 로그와 대조하는 데 활용한다.</p>
 <table>
 <thead>
 <tr>
@@ -1478,7 +1490,7 @@ deactivate
 </tr>
 </tbody></table>
 <p>브랜치는 기존 작동 버전을 유지하면서 새로운 기능 또는 수정 사항을 분리해 작업하는 데 활용한다. 복잡한 협업·병합·CI는 4회차에서 심화한다.</p>
-<h4>실제 Codex 개발 시 Git 활용 시연</h4>
+<h4>Codex 개발에서 변경을 확인하고 기록하는 예시</h4>
 <pre><code class="language-bash">git status
 git diff
 git add app.py README.md
@@ -1533,7 +1545,7 @@ git log --oneline
 <td>커뮤니티 관심도 참고 (품질·안전 보장 아님)</td>
 </tr>
 </tbody></table>
-<p>실제 시연 후보: <a href="https://github.com/gradio-app/gradio">Gradio 저장소</a>, <a href="https://github.com/pytorch/vision">PyTorch Vision 저장소</a>, 주호의 <a href="https://github.com/jooho-le/TUNIT">TUNIT 저장소</a>. 강의에서는 공개 가능한 저장소 하나를 골라 Code 탭에서 README와 실제 파일을 열어본다. 파일 구조와 버전은 시연 시점에 확인한다.</p>
+<p>참고 저장소: <a href="https://github.com/gradio-app/gradio">Gradio</a>, <a href="https://github.com/pytorch/vision">PyTorch Vision</a>, <a href="https://github.com/jooho-le/TUNIT">TUNIT</a>. Code 탭에서 README와 소스 파일을 확인할 수 있다.</p>
 <h4>주요 파일과 폴더를 찾는 순서</h4>
 <table>
 <thead>
