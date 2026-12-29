@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f2ec">
+<title>Notion 실무 활용 — 개인 업무부터 AI 프로젝트 관리까지 · AI 실무 프로젝트 제작</title>
+<link href="../assets/site.css" rel="stylesheet">
+<link href="../assets/notion.css" rel="stylesheet">
+<script defer src="../assets/site.js"></script>
+</head>
+<body class="course-lesson notion-lesson">
+<a class="skip" href="#main">본문으로</a>
+<header class="site-nav"><a class="brand" href="../index.html">AI 실무 프로젝트</a><nav aria-label="상단 메뉴"><a href="../index.html">강의 홈</a><a href="#lesson-outline">목차</a></nav></header>
+<main id="main">
+<section class="lesson-intro" aria-labelledby="lesson-title">
+<div class="wrap hero-grid">
+<div>
+<p class="eyebrow">별도 강의</p>
+<h1 id="lesson-title">Notion 실무 활용</h1>
+<p class="hero-copy">개인 업무부터 AI 프로젝트 관리까지</p>
+<div class="actions"><a class="button" href="#part-1">강의 시작하기</a></div>
+</div>
+<figure class="course-flow"><figcaption>강의 흐름</figcaption><ol>
+<li><strong>Part 1~3</strong><span>페이지, 데이터베이스, 관계와 계산</span></li>
+<li><strong>Part 4~6</strong><span>템플릿, 업무 기록, 프로젝트 관리</span></li>
+<li><strong>Part 7~10</strong><span>AI 연동, 개발 전달, 공유와 권한</span></li>
+</ol></figure>
+</div>
+</section>
+<div class="wrap reading">
+<aside class="outline" id="lesson-outline"><nav aria-label="Notion 강의 목차"><h2>강의 목차</h2>
+<a href="#objectives">학습 목표</a>
+<a href="#part-1">Part 1. Notion의 기본 구조와 사용법</a><details><summary>소단원 보기</summary><a href="#topic-1-1">1-1. 워크스페이스, 페이지, 블록</a><a href="#topic-1-2">1-2. 페이지 만들고 정리하기</a><a href="#topic-1-3">1-3. 블록 종류와 활용</a><a href="#topic-1-4">1-4. 자주 사용하는 입력 방식</a></details>
+<a href="#part-2">Part 2. 데이터베이스를 이해하고 만들기</a><details><summary>소단원 보기</summary><a href="#topic-2-1">2-1. 단순 표와 데이터베이스의 차이</a><a href="#topic-2-2">2-2. 데이터베이스 생성과 속성</a><a href="#topic-2-3">2-3. 데이터베이스 보기</a><a href="#topic-2-4">2-4. 필터, 정렬, 그룹, 속성 표시</a><a href="#topic-2-5">2-5. 연결된 데이터베이스 보기</a></details>
+<a href="#part-3">Part 3. 관계형 데이터베이스와 계산</a><details><summary>소단원 보기</summary><a href="#topic-3-1">3-1. Relation과 Rollup</a><a href="#topic-3-2">3-2. Formula</a><a href="#topic-3-3">3-3. 상위·하위 항목과 의존성</a><a href="#topic-3-4">3-4. 데이터 설계 원칙</a></details>
+<a href="#part-4">Part 4. 템플릿과 업무 자동화</a><details><summary>소단원 보기</summary><a href="#topic-4-1">4-1. 페이지 복제와 DB 템플릿</a><a href="#topic-4-2">4-2. 작업 페이지 템플릿 예시</a><a href="#topic-4-3">4-3. 버튼과 자동화</a><a href="#topic-4-4">4-4. 동기화 블록과 템플릿 구분</a></details>
+<a href="#part-5">Part 5. 개인 업무와 연구 자료 관리</a><details><summary>소단원 보기</summary><a href="#topic-5-1">5-1. 개인 대시보드</a><a href="#topic-5-2">5-2. 실제 활용 유형</a><a href="#topic-5-3">5-3. 연구 기록 예시</a></details>
+<a href="#part-6">Part 6. 실제 프로젝트 개발 관리 방식</a><details><summary>소단원 보기</summary><a href="#topic-6-1">6-1. 강의자의 진행양식</a><a href="#topic-6-2">6-2. 전체 프로젝트 흐름</a><a href="#topic-6-3">6-3. 프로젝트 홈 구조</a><a href="#topic-6-4">6-4. 문서별 작성 내용</a><a href="#topic-6-5">6-5. 다이어그램과 외부 산출물</a></details>
+<a href="#part-7">Part 7. ChatGPT와 Notion 연동</a><details><summary>소단원 보기</summary><a href="#topic-7-1">7-1. 연동 개념</a><a href="#topic-7-2">7-2. ChatGPT에서 연결하는 방법</a><a href="#topic-7-3">7-3. 실제 사용 방식</a><a href="#topic-7-4">7-4. Notion AI 활용</a></details>
+<a href="#part-8">Part 8. Codex와 Notion 연동 및 개발 전달</a><details><summary>소단원 보기</summary><a href="#topic-8-1">8-1. Notion MCP</a><a href="#topic-8-2">8-2. 연결되지 않은 경우</a><a href="#topic-8-3">8-3. 개발 전달 프롬프트</a><a href="#topic-8-4">8-4. AI 사용량과 작업 범위 관리</a></details>
+<a href="#part-9">Part 9. 공유, 권한, 협업과 보안</a><details><summary>소단원 보기</summary><a href="#topic-9-1">9-1. 공유와 협업</a><a href="#topic-9-2">9-2. 문서 관리와 백업</a><a href="#topic-9-3">9-3. AI 연결 보안</a></details>
+<a href="#part-10">Part 10. 핵심 정리와 실제 활용 기준</a>
+<a href="#source-appendix">HTML 강의자료 제작 요청문</a>
+</nav></aside>
+<article class="lesson">
+<section class="unit intro" id="objectives"><h2>학습 목표</h2>
+<p>페이지와 블록을 다루는 기본 사용법부터 데이터베이스 설계, 업무 관리, 템플릿 재사용, 협업, ChatGPT 및 Codex 연동까지 이해한다. 기능을 외우는 것이 아니라 실제 업무를 어떤 구조로 관리할지 판단하는 것이 목표다. 별도 실습 없이 화면과 사례 중심으로 설명한다.</p>
+</section>
+<section class="unit" id="part-1"><h2>Part 1. Notion의 기본 구조와 사용법</h2>
+<h3 id="topic-1-1">1-1. 워크스페이스, 페이지, 블록</h3>
+<table>
+<thead>
+<tr>
+<th>개념</th>
+<th>의미</th>
+<th>예시</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>워크스페이스</td>
+<td>업무 공간 전체</td>
+<td>개인 업무, 팀 업무</td>
+</tr>
+<tr>
+<td>팀스페이스</td>
+<td>팀별 공간</td>
+<td>개발팀, 연구팀</td>
+</tr>
+<tr>
+<td>페이지</td>
+<td>문서 또는 업무 단위</td>
+<td>프로젝트 홈, 회의록</td>
+</tr>
+<tr>
+<td>하위 페이지</td>
+<td>페이지 안의 독립 문서</td>
+<td>기능 명세서</td>
+</tr>
+<tr>
+<td>블록</td>
+<td>콘텐츠를 구성하는 최소 단위</td>
+<td>문단, 이미지, 표</td>
+</tr>
+<tr>
+<td>데이터베이스</td>
+<td>속성을 가진 페이지들의 집합</td>
+<td>작업 트래커</td>
+</tr>
+</tbody></table>
+<p>구조도: 워크스페이스 → 프로젝트 홈 → 기획/설계/작업 트래커 → 개별 문서 및 작업 페이지 → 블록.</p>
+<figure class="notion-flow"><figcaption id="notion-hierarchy">Notion의 문서 계층</figcaption><svg role="img" aria-labelledby="notion-hierarchy" aria-describedby="notion-hierarchy-detail" viewBox="0 0 320 346" width="320" height="346"><desc id="notion-hierarchy-detail">워크스페이스 → 프로젝트 홈. 프로젝트 홈 → 기획 · 설계 · 작업 트래커. 기획 · 설계 · 작업 트래커 → 개별 문서 · 작업 페이지. 개별 문서 · 작업 페이지 → 블록</desc><defs><marker id="notion-hierarchy-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7"/></marker></defs><path d="M160 52 V74" marker-end="url(#notion-hierarchy-arrow)"/><path d="M160 118 V140" marker-end="url(#notion-hierarchy-arrow)"/><path d="M160 184 V206" marker-end="url(#notion-hierarchy-arrow)"/><path d="M160 250 V272" marker-end="url(#notion-hierarchy-arrow)"/><g class="node tone-0"><rect x="36" y="12" width="248" height="40" rx="8"/><text x="160" y="32" text-anchor="middle" dominant-baseline="central">워크스페이스</text></g><g class="node tone-1"><rect x="36" y="78" width="248" height="40" rx="8"/><text x="160" y="98" text-anchor="middle" dominant-baseline="central">프로젝트 홈</text></g><g class="node tone-2"><rect x="36" y="144" width="248" height="40" rx="8"/><text x="160" y="164" text-anchor="middle" dominant-baseline="central">기획 · 설계 · 작업 트래커</text></g><g class="node tone-0"><rect x="36" y="210" width="248" height="40" rx="8"/><text x="160" y="230" text-anchor="middle" dominant-baseline="central">개별 문서 · 작업 페이지</text></g><g class="node tone-1"><rect x="36" y="276" width="248" height="40" rx="8"/><text x="160" y="296" text-anchor="middle" dominant-baseline="central">블록</text></g></svg></figure><h3 id="topic-1-2">1-2. 페이지 만들고 정리하기</h3>
+<p>사이드바에서 새 페이지를 만들거나 기존 페이지 안에 /page를 입력한다. 제목, 아이콘, 커버를 설정하고 페이지 우측 상단 메뉴에서 전체 너비를 설정할 수 있다. 사이드바에서 드래그하여 이동하거나 Move to를 사용한다. 자주 사용하는 페이지는 즐겨찾기에 추가한다. 검색으로 제목과 내용을 찾는다. 페이지 삭제와 휴지통 복구, 버전 기록은 권한과 요금제에 따라 확인한다.</p>
+<figure class="notion-illustration illustration-screen">
+<figcaption><span class="illustration-label">예시 UI</span> 사이드바의 페이지와 본문 블록</figcaption>
+
+<div class="illustration-workspace">
+  <div class="illustration-sidebar"><strong>프로젝트 워크스페이스</strong><ul><li>프로젝트 홈<ul><li><b>기능 명세서</b></li><li>회의록</li><li>작업 트래커</li></ul></li></ul></div>
+  <div class="illustration-page"><strong>기능 명세서</strong><span>제목 블록</span><p>모델 분석 결과를 화면에 표시한다.</p><span>텍스트 블록</span><p class="illustration-callout">승인된 입력과 출력 형식을 확인한다.</p><span>콜아웃 블록</span></div>
+</div>
+</figure>
+<h3 id="topic-1-3">1-3. 블록 종류와 활용</h3>
+<table>
+<thead>
+<tr>
+<th>블록</th>
+<th>사용 목적</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Text / Heading 1·2·3</td>
+<td>문서 본문과 계층</td>
+</tr>
+<tr>
+<td>Bulleted / Numbered list</td>
+<td>항목과 절차</td>
+</tr>
+<tr>
+<td>To-do</td>
+<td>간단한 체크리스트</td>
+</tr>
+<tr>
+<td>Toggle</td>
+<td>상세 설명, 프롬프트 접기</td>
+</tr>
+<tr>
+<td>Callout</td>
+<td>중요한 규칙과 결론</td>
+</tr>
+<tr>
+<td>Quote / Divider</td>
+<td>인용 및 영역 분리</td>
+</tr>
+<tr>
+<td>Table</td>
+<td>단순 비교표</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>코드, 명령어, Mermaid</td>
+</tr>
+<tr>
+<td>Image / File / PDF</td>
+<td>참고 자료와 산출물</td>
+</tr>
+<tr>
+<td>Bookmark / Embed</td>
+<td>외부 사이트 및 자료</td>
+</tr>
+<tr>
+<td>Table of contents</td>
+<td>긴 문서의 목차</td>
+</tr>
+<tr>
+<td>Synced block</td>
+<td>여러 페이지에서 같은 내용을 유지</td>
+</tr>
+</tbody></table>
+<p>슬래시 명령(/)으로 블록을 검색한다. 블록 왼쪽 핸들로 이동·복제·삭제·Turn into를 사용한다. 블록을 옆으로 드래그하여 열을 만들 수 있다. Markdown 붙여넣기는 편리하지만 복잡한 표나 코드가 제대로 변환됐는지 확인한다.</p>
+<h3 id="topic-1-4">1-4. 자주 사용하는 입력 방식</h3>
+<table>
+<thead><tr>
+<th scope="col">
+입력
+</th>
+<th scope="col">
+결과
+</th>
+</tr></thead><tbody>
+<tr>
+<td>
+# 뒤 공백
+</td>
+<td>
+제목
+</td>
+</tr>
+<tr>
+<td>
+  • 뒤 공백
+</td>
+<td>
+글머리
+</td>
+</tr>
+<tr>
+<td>
+1. 뒤 공백
+</td>
+<td>
+번호 목록
+</td>
+</tr>
+<tr>
+<td>
+[] 뒤 공백
+</td>
+<td>
+체크박스
+</td>
+</tr>
+<tr>
+<td>
+> 뒤 공백
+</td>
+<td>
+토글
+</td>
+</tr>
+<tr>
+<td>
+---
+</td>
+<td>
+구분선
+</td>
+</tr>
+<tr>
+<td>
+@
+</td>
+<td>
+페이지·사람·날짜 멘션
+</td>
+</tr>
+<tr>
+<td>
+[[
+</td>
+<td>
+페이지 검색 및 연결
+</td>
+</tr>
+<tr>
+<td>
+Cmd/Ctrl + K
+</td>
+<td>
+링크 삽입
+</td>
+</tr>
+<tr>
+<td>
+Cmd/Ctrl + P
+</td>
+<td>
+검색
+</td>
+</tr>
+</tbody></table>
+
+<p>단축키는 OS와 앱 환경에 따라 다를 수 있다. 페이지 링크와 블록 링크를 복사하여 특정 문서나 위치를 공유한다. 멘션과 백링크로 관련 문서의 연결을 확인한다.</p>
+</section>
+<section class="unit" id="part-2"><h2>Part 2. 데이터베이스를 이해하고 만들기</h2>
+<h3 id="topic-2-1">2-1. 단순 표와 데이터베이스의 차이</h3>
+<p>단순 표는 셀에 내용을 넣는 문서 블록이다. 데이터베이스의 각 행은 독립 페이지이며 제목, 상태, 날짜, 담당자 등의 속성과 본문을 가진다. 데이터베이스는 필터, 정렬, 그룹, 다양한 보기, 관계형 연결을 지원한다. 단순 비교는 표, 반복적으로 관리할 대상은 데이터베이스가 적합하다.</p>
+<div class="notion-visual-grid"><figure class="notion-example"><figcaption><span>예시 UI</span> 단순 표 · 일정 메모</figcaption><table><thead><tr><th scope="col">항목</th><th scope="col">메모</th></tr></thead><tbody><tr><th scope="row">초기 기획</th><td>요구사항 정리</td></tr><tr><th scope="row">모델 선정</th><td>후보 비교</td></tr></tbody></table><p>셀에 적어 둔 정보를 문서 안에서 읽는다.</p></figure><figure class="notion-example"><figcaption><span>예시 UI</span> 데이터베이스 · 작업 트래커</figcaption><table><thead><tr><th scope="col">작업 페이지</th><th scope="col">상태</th></tr></thead><tbody><tr><th scope="row">초기 기획</th><td>완료</td></tr><tr><th scope="row">모델 선정</th><td>진행 중</td></tr></tbody></table><p>각 작업은 상세 본문을 가진 페이지다. 상태 속성으로 목록을 필터링할 수 있다.</p></figure></div><h3 id="topic-2-2">2-2. 데이터베이스 생성과 속성</h3>
+<p>/database 또는 새 페이지의 데이터베이스 선택으로 생성한다. 인라인은 페이지 내부에 표시하고 전체 페이지형은 독립 페이지로 관리한다. 속성 추가 메뉴에서 데이터 유형을 선택한다.</p>
+<table>
+<thead>
+<tr>
+<th>속성</th>
+<th>활용 예</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Title</td>
+<td>작업명, 논문명</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>요약, 비고</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>시작 전, 진행 중, 완료</td>
+</tr>
+<tr>
+<td>Select</td>
+<td>우선순위, 분야</td>
+</tr>
+<tr>
+<td>Multi-select</td>
+<td>기술, 태그</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>마감일, 연구 일정</td>
+</tr>
+<tr>
+<td>Person</td>
+<td>담당자</td>
+</tr>
+<tr>
+<td>Checkbox</td>
+<td>승인 여부</td>
+</tr>
+<tr>
+<td>Number</td>
+<td>비용, 점수, 수량</td>
+</tr>
+<tr>
+<td>URL</td>
+<td>GitHub, 논문 링크</td>
+</tr>
+<tr>
+<td>Files &amp; media</td>
+<td>결과 파일</td>
+</tr>
+<tr>
+<td>Email / Phone</td>
+<td>연락처</td>
+</tr>
+<tr>
+<td>Created / Edited time</td>
+<td>생성·수정 이력</td>
+</tr>
+<tr>
+<td>Created / Edited by</td>
+<td>작성·수정자</td>
+</tr>
+<tr>
+<td>ID</td>
+<td>항목 식별자</td>
+</tr>
+<tr>
+<td>Relation</td>
+<td>다른 DB의 항목 연결</td>
+</tr>
+<tr>
+<td>Rollup</td>
+<td>연결된 항목의 값 집계</td>
+</tr>
+<tr>
+<td>Formula</td>
+<td>조건 및 계산 결과</td>
+</tr>
+<tr>
+<td>Button</td>
+<td>반복 작업 실행</td>
+</tr>
+</tbody></table>
+<p>상태와 우선순위는 다른 속성으로 관리한다. 본문에 긴 설명을 넣고 속성에는 필터링하거나 집계할 정보만 넣는다.</p>
+<h3 id="topic-2-3">2-3. 데이터베이스 보기</h3>
+<table>
+<thead>
+<tr>
+<th>보기</th>
+<th>적합한 상황</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Table</td>
+<td>전체 속성 확인 및 수정</td>
+</tr>
+<tr>
+<td>Board</td>
+<td>상태별 칸반</td>
+</tr>
+<tr>
+<td>List</td>
+<td>간단한 목록</td>
+</tr>
+<tr>
+<td>Calendar</td>
+<td>마감일과 일정</td>
+</tr>
+<tr>
+<td>Timeline</td>
+<td>기간과 작업 순서</td>
+</tr>
+<tr>
+<td>Gallery</td>
+<td>디자인·자료·포트폴리오</td>
+</tr>
+<tr>
+<td>Chart</td>
+<td>수치와 상태 분포 시각화</td>
+</tr>
+</tbody></table>
+<p>보기는 동일한 원본 데이터에 대한 표현 방식이다. 보드를 추가한다고 새로운 작업이 복제되는 것이 아니다. 차트 제공 범위는 요금제에 따라 다를 수 있다.</p>
+<figure class="notion-illustration illustration-screen">
+<figcaption><span class="illustration-label">예시 UI</span> 같은 작업 DB를 보드로 보기</figcaption>
+
+<div class="illustration-board">
+  <div><strong>시작 전</strong><ul><li>API 연결</li><li>오류 테스트</li></ul></div>
+  <div><strong>진행 중</strong><ul><li>모델 선정</li></ul></div>
+  <div><strong>완료</strong><ul><li>초기 기획</li></ul></div>
+</div>
+<p>같은 작업을 상태별로 묶는다. 카드의 상태를 바꾸면 표 보기에도 반영된다.</p>
+</figure>
+<h3 id="topic-2-4">2-4. 필터, 정렬, 그룹, 속성 표시</h3>
+<p>예시 작업 트래커:</p>
+<table>
+<thead>
+<tr>
+<th>작업명</th>
+<th>단계</th>
+<th>상태</th>
+<th>우선순위</th>
+<th>마감</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>초기 기획</td>
+<td>기획</td>
+<td>완료</td>
+<td>높음</td>
+<td>1/3</td>
+</tr>
+<tr>
+<td>모델 선정</td>
+<td>설계</td>
+<td>진행 중</td>
+<td>높음</td>
+<td>1/5</td>
+</tr>
+<tr>
+<td>API 연결</td>
+<td>개발</td>
+<td>시작 전</td>
+<td>보통</td>
+<td>1/8</td>
+</tr>
+<tr>
+<td>오류 테스트</td>
+<td>QA</td>
+<td>시작 전</td>
+<td>높음</td>
+<td>1/10</td>
+</tr>
+</tbody></table>
+<p>필터: 상태가 완료가 아닌 항목만 표시. AND는 모든 조건 충족, OR는 하나 이상 충족. 정렬: 마감일 오름차순. 그룹: 단계 또는 상태별 분류. 속성 표시: 보기에 필요한 열만 표시. 필터로 숨겨진 항목은 삭제된 것이 아니다.</p>
+<h3 id="topic-2-5">2-5. 연결된 데이터베이스 보기</h3>
+<p>/linked 등으로 기존 데이터베이스를 선택하여 다른 페이지에 표시한다. 원본을 복제하지 않고 필요한 필터와 보기만 설정한다. 홈에서는 오늘 할 일, 프로젝트 페이지에서는 해당 프로젝트 작업만 표시한다. 연결된 보기에서 작업 내용을 변경하면 원본에도 반영된다. 필터는 접근 권한을 제한하는 보안 수단이 아니다.</p>
+<div class="notion-visual-grid"><figure class="notion-example"><figcaption><span>예시 UI</span> 작업 DB · 전체 보기</figcaption><table><thead><tr><th scope="col">작업 페이지</th><th scope="col">상태</th></tr></thead><tbody><tr><th scope="row">초기 기획</th><td>완료</td></tr><tr><th scope="row">모델 선정</th><td>진행 중</td></tr><tr><th scope="row">API 연결</th><td>시작 전</td></tr><tr><th scope="row">오류 테스트</th><td>시작 전</td></tr></tbody></table><p>원본 DB에 네 작업을 저장한다.</p></figure><figure class="notion-example"><figcaption><span>예시 UI</span> 프로젝트 홈 · 미완료 작업</figcaption><table><thead><tr><th scope="col">작업 페이지</th><th scope="col">상태</th></tr></thead><tbody><tr><th scope="row">모델 선정</th><td>진행 중</td></tr><tr><th scope="row">API 연결</th><td>시작 전</td></tr><tr><th scope="row">오류 테스트</th><td>시작 전</td></tr></tbody></table><p>같은 작업 DB를 연결하고 완료 항목을 숨긴다.</p></figure></div><figure class="notion-flow"><figcaption id="linked-view">저장 위치와 표시 위치</figcaption><svg role="img" aria-labelledby="linked-view" aria-describedby="linked-view-detail" viewBox="0 0 320 214" width="320" height="214"><desc id="linked-view-detail">작업 DB · 전체 데이터 → 연결된 보기 · 같은 작업 DB 참조. 연결된 보기 · 같은 작업 DB 참조 → 프로젝트 홈 · 미완료 작업만 표시</desc><defs><marker id="linked-view-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7"/></marker></defs><path d="M160 52 V74" marker-end="url(#linked-view-arrow)"/><path d="M160 118 V140" marker-end="url(#linked-view-arrow)"/><g class="node tone-0"><rect x="36" y="12" width="248" height="40" rx="8"/><text x="160" y="32" text-anchor="middle" dominant-baseline="central">작업 DB · 전체 데이터</text></g><g class="node tone-1"><rect x="36" y="78" width="248" height="40" rx="8"/><text x="160" y="98" text-anchor="middle" dominant-baseline="central">연결된 보기 · 같은 작업 DB 참조</text></g><g class="node tone-2"><rect x="36" y="144" width="248" height="40" rx="8"/><text x="160" y="164" text-anchor="middle" dominant-baseline="central">프로젝트 홈 · 미완료 작업만 표시</text></g></svg></figure><p>연결된 보기에서 모델 선정의 상태를 완료로 바꾸면 원본 작업도 완료로 바뀌고, 미완료 보기에서 해당 작업이 숨겨진다. <a href="https://www.notion.com/help/guides/using-linked-databases">Notion 연결된 데이터베이스 안내</a></p></section>
+<section class="unit" id="part-3"><h2>Part 3. 관계형 데이터베이스와 계산</h2>
+<h3 id="topic-3-1">3-1. Relation과 Rollup</h3>
+<p>프로젝트 DB와 작업 DB를 분리하고 작업 DB의 Relation 속성을 프로젝트 DB에 연결한다. 필요하면 양방향 관계를 설정한다. 한 프로젝트에 여러 작업이 연결된다.<br />구조도: 프로젝트 A → 기획, 설계, 개발, QA 작업 / 프로젝트 B → 별도 작업.<br />Rollup은 연결된 작업의 개수, 날짜, 합계, 평균 등을 가져온다. 예를 들어 작업 DB에 완료 체크박스를 두고 프로젝트 DB에서 체크된 비율을 집계한다.</p>
+<div class="notion-visual-grid"><figure class="notion-example"><figcaption><span>예시 UI</span> 작업 DB · Relation</figcaption><table><thead><tr><th scope="col">작업 페이지</th><th scope="col">프로젝트</th><th scope="col">완료</th></tr></thead><tbody><tr><th scope="row">초기 기획</th><td>프로젝트 A</td><td>예</td></tr><tr><th scope="row">모델 선정</th><td>프로젝트 A</td><td>아니오</td></tr><tr><th scope="row">API 연결</th><td>프로젝트 A</td><td>아니오</td></tr><tr><th scope="row">오류 테스트</th><td>프로젝트 A</td><td>아니오</td></tr><tr><th scope="row">자료 정리</th><td>프로젝트 B</td><td>예</td></tr></tbody></table><p>프로젝트 속성에 연결할 프로젝트 페이지를 선택한다.</p></figure><figure class="notion-example"><figcaption><span>예시 UI</span> 프로젝트 DB · Rollup</figcaption><table><thead><tr><th scope="col">프로젝트</th><th scope="col">연결 작업</th><th scope="col">완료율</th></tr></thead><tbody><tr><th scope="row">프로젝트 A</th><td>4개</td><td>25%</td></tr><tr><th scope="row">프로젝트 B</th><td>1개</td><td>100%</td></tr></tbody></table><p>Relation을 따라 작업의 완료 체크박스를 읽고 체크된 비율을 표시한다.</p></figure></div><figure class="notion-flow"><figcaption id="relation-examples">Relation으로 묶이는 작업</figcaption><svg role="img" aria-labelledby="relation-examples" aria-describedby="relation-examples-detail" viewBox="0 0 320 148" width="320" height="148"><desc id="relation-examples-detail">프로젝트 A → 기획·설계·개발·QA. 프로젝트 B → 자료 정리</desc><defs><marker id="relation-examples-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7"/></marker></defs><path d="M80 52 V74" marker-end="url(#relation-examples-arrow)"/><path d="M240 52 V74" marker-end="url(#relation-examples-arrow)"/><g class="node tone-0"><rect x="6" y="12" width="148" height="40" rx="8"/><text x="80" y="32" text-anchor="middle" dominant-baseline="central">프로젝트 A</text></g><g class="node tone-1"><rect x="166" y="12" width="148" height="40" rx="8"/><text x="240" y="32" text-anchor="middle" dominant-baseline="central">프로젝트 B</text></g><g class="node tone-2"><rect x="6" y="78" width="148" height="40" rx="8"/><text x="80" y="98" text-anchor="middle" dominant-baseline="central">기획·설계·개발·QA</text></g><g class="node tone-0"><rect x="166" y="78" width="148" height="40" rx="8"/><text x="240" y="98" text-anchor="middle" dominant-baseline="central">자료 정리</text></g></svg></figure><figure class="notion-flow"><figcaption id="rollup-steps">프로젝트 A에서 Rollup이 계산하는 값</figcaption><svg role="img" aria-labelledby="rollup-steps" aria-describedby="rollup-steps-detail" viewBox="0 0 320 214" width="320" height="214"><desc id="rollup-steps-detail">Relation · 프로젝트 A의 작업 4개 → 완료 체크박스 · 체크 1개. 완료 체크박스 · 체크 1개 → Rollup · 체크된 비율 25%</desc><defs><marker id="rollup-steps-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7"/></marker></defs><path d="M160 52 V74" marker-end="url(#rollup-steps-arrow)"/><path d="M160 118 V140" marker-end="url(#rollup-steps-arrow)"/><g class="node tone-0"><rect x="36" y="12" width="248" height="40" rx="8"/><text x="160" y="32" text-anchor="middle" dominant-baseline="central">Relation · 프로젝트 A의 작업 4개</text></g><g class="node tone-1"><rect x="36" y="78" width="248" height="40" rx="8"/><text x="160" y="98" text-anchor="middle" dominant-baseline="central">완료 체크박스 · 체크 1개</text></g><g class="node tone-2"><rect x="36" y="144" width="248" height="40" rx="8"/><text x="160" y="164" text-anchor="middle" dominant-baseline="central">Rollup · 체크된 비율 25%</text></g></svg></figure><p><a href="https://www.notion.com/help/relations-and-rollups">Notion Relation과 Rollup 공식 도움말</a></p><h3 id="topic-3-2">3-2. Formula</h3>
+<p>Formula는 속성 값을 계산해 표시하며 원본 속성을 직접 수정하지 않는다. 속성 이름은 실제 DB와 일치해야 한다.</p>
+<p>완료 여부 표시:</p>
+<pre><code class="language-javascript">if(prop(&quot;상태&quot;) == &quot;완료&quot;, &quot;완료&quot;, &quot;미완료&quot;)
+</code></pre>
+<p>마감일까지 남은 일수:</p>
+<pre><code class="language-javascript">if(empty(prop(&quot;마감일&quot;)), &quot;&quot;, format(dateBetween(prop(&quot;마감일&quot;), now(), &quot;days&quot;)) + &quot;일&quot;)
+</code></pre>
+<p>관계형 작업의 완료율(작업이라는 Relation, 상태라는 Status를 가정):</p>
+<pre><code class="language-javascript">if(empty(prop(&quot;작업&quot;)), 0, prop(&quot;작업&quot;).filter(current.prop(&quot;상태&quot;) == &quot;완료&quot;).length() / prop(&quot;작업&quot;).length())
+</code></pre>
+<p>결과는 백분율 표시로 설정한다. 작업 10개 중 4개 완료면 40%다. 작업별 규모가 다르므로 실제 개발 진척도와 동일하다고 단정하지 않는다.</p>
+<h3 id="topic-3-3">3-3. 상위·하위 항목과 의존성</h3>
+<p>큰 작업을 작은 작업으로 분리한다. 상위 항목은 기능 단위, 하위 항목은 구현·검증 단위로 구성할 수 있다. 의존성은 먼저 완료해야 하는 작업을 나타낸다. Timeline에서 날짜 범위와 선후 관계를 확인한다. 모든 업무에 의존성을 설정할 필요는 없다.</p>
+<figure class="notion-illustration illustration-flow">
+<figcaption>상위·하위 항목과 의존성</figcaption>
+
+<div class="illustration-tree">
+  <strong>상위 작업 · 이미지 분석 기능</strong>
+  <ol class="illustration-cards"><li><strong>하위 작업 · API 연결</strong><span>먼저 요청과 응답이 오가는지 확인</span></li><li><strong>하위 작업 · 오류 테스트</strong><span>API 연결 후 잘못된 입력을 검증</span></li></ol>
+</div>
+</figure>
+<h3 id="topic-3-4">3-4. 데이터 설계 원칙</h3>
+<p>프로젝트, 작업, 자료를 서로 다른 종류의 대상으로 구분한다. 같은 내용을 여러 DB에 복사하지 않고 Relation과 연결된 보기로 참조한다. 작은 개인 프로젝트라면 하나의 DB로도 충분하다. 관리 목적이 생겼을 때 구조를 확장한다.</p>
+</section>
+<section class="unit" id="part-4"><h2>Part 4. 템플릿과 업무 자동화</h2>
+<h3 id="topic-4-1">4-1. 페이지 복제와 DB 템플릿</h3>
+<p>페이지 복제는 기존 페이지 구조를 복사하는 방식이다. 데이터베이스의 New 메뉴에서 새 템플릿을 만들어 기본 속성과 본문 양식을 지정할 수 있다. 회의록, 연구 기록, 개발 작업을 동일한 양식으로 생성한다. 기본 템플릿과 반복 템플릿은 지원되는 설정을 확인한다. 복제 후 Relation이나 연결된 보기가 기존 원본을 참조하는지 반드시 확인한다.</p>
+<h3 id="topic-4-2">4-2. 작업 페이지 템플릿 예시</h3>
+<ul>
+<li>작업 목적 및 배경</li>
+<li>현재 문제 또는 요구사항</li>
+<li>변경 범위와 제외 범위</li>
+<li>관련 문서 및 자료</li>
+<li>구현 방법 또는 진행 절차</li>
+<li>완료 조건</li>
+<li>GPT/Codex 요청문(토글)</li>
+<li>결과 및 검증 기록</li>
+<li>미해결 문제</li>
+</ul>
+<h3 id="topic-4-3">4-3. 버튼과 자동화</h3>
+<p>버튼 블록 또는 버튼 속성으로 새 작업 생성, 속성 변경 등 반복 행동을 구성할 수 있다. 데이터베이스 자동화는 페이지 추가나 속성 변경 같은 트리거와 후속 동작을 설정한다. 예: 상태가 완료로 변경되면 완료일 기록. 실제 지원되는 트리거·동작과 요금제, 실행 권한을 확인한다. 자동화 실행 전 테스트 항목으로 검증한다.</p>
+<figure class="notion-illustration illustration-flow">
+<figcaption>상태 변경을 계기로 완료일 기록하기</figcaption>
+<ol class="illustration-cards"><li><strong>작업 DB</strong><span>모델 선정 작업의 상태를 완료로 변경</span></li><li><strong>트리거</strong><span>상태가 완료로 변경된 것을 감지</span></li><li><strong>후속 동작</strong><span>해당 작업의 완료일을 기록</span></li></ol>
+</figure>
+<h3 id="topic-4-4">4-4. 동기화 블록과 템플릿 구분</h3>
+<p>동기화 블록은 원본을 수정하면 연결된 위치의 내용도 변경된다. 공통 작업 규칙에 적합하다. 템플릿은 새 문서를 만들 때 기본 양식을 제공하며 생성 이후 각 문서를 독립적으로 수정한다.</p>
+<figure class="notion-illustration ">
+<figcaption>동기화 블록과 템플릿을 수정하면</figcaption>
+<ul class="illustration-cards"><li><strong>동기화 블록</strong><span>공통 작업 규칙 원본을 수정 → 홈과 작업 페이지에 연결된 규칙도 함께 변경</span></li><li><strong>DB 템플릿</strong><span>새 회의록의 기본 항목을 수정 → 이후 생성되는 회의록부터 새 양식 사용</span></li></ul>
+</figure>
+</section>
+<section class="unit" id="part-5"><h2>Part 5. 개인 업무와 연구 자료 관리</h2>
+<h3 id="topic-5-1">5-1. 개인 대시보드</h3>
+<p>홈에는 오늘 할 일, 진행 중 프로젝트, 일정, 최근 자료를 연결된 보기로 표시한다. 원본 DB는 별도 영역에 둔다. 홈을 정보 저장소로 만들기보다 필요한 정보에 접근하는 화면으로 구성한다.</p>
+<figure class="notion-illustration illustration-screen">
+<figcaption><span class="illustration-label">예시 UI</span> 개인 대시보드에 모아 보는 정보</figcaption>
+<ul class="illustration-cards"><li><strong>오늘 할 일</strong><span>작업 DB · 오늘 마감인 미완료 작업</span></li><li><strong>진행 중 프로젝트</strong><span>프로젝트 DB · 상태가 진행 중인 프로젝트</span></li><li><strong>일정</strong><span>작업 DB · 마감일을 달력으로 표시</span></li><li><strong>최근 자료</strong><span>자료 DB · 최근 추가 순서로 표시</span></li></ul>
+</figure>
+<h3 id="topic-5-2">5-2. 실제 활용 유형</h3>
+<table>
+<thead>
+<tr>
+<th>목적</th>
+<th>DB 속성 예시</th>
+<th>추천 보기</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>프로젝트 관리</td>
+<td>상태, 기간, 우선순위, GitHub</td>
+<td>Board, Timeline</td>
+</tr>
+<tr>
+<td>채용 관리</td>
+<td>회사, 직무, 지원일, 진행 상태, 최종 단계</td>
+<td>Table, Board</td>
+</tr>
+<tr>
+<td>학습 기록</td>
+<td>주제, 강의, 진도, 복습일</td>
+<td>List, Calendar</td>
+</tr>
+<tr>
+<td>연구 논문 관리</td>
+<td>제목, 저자, 연도, DOI, 연구 방법, 검토 상태</td>
+<td>Table, Gallery</td>
+</tr>
+<tr>
+<td>실험 관리</td>
+<td>실험 ID, 데이터 버전, 모델, 설정, 평가 지표</td>
+<td>Table</td>
+</tr>
+<tr>
+<td>회의 기록</td>
+<td>날짜, 참석자, 결정 사항, 후속 작업</td>
+<td>List, Calendar</td>
+</tr>
+</tbody></table>
+<p>채용 관리와 강의 기록, 프로젝트 관리 등은 강의자의 실제 활용 유형을 참고한 사례이며 위 속성 구성은 강의용 예시다.</p>
+<h3 id="topic-5-3">5-3. 연구 기록 예시</h3>
+<p>논문 페이지에는 연구 질문, 방법, 데이터, 핵심 결과, 한계, 출처, 자신의 해석을 구분한다. 실험 페이지에는 데이터 버전, 모델 출처, 코드 커밋, 환경, 학습 설정, 평가 결과, 실패 원인, 산출물 링크를 기록한다. 연구 데이터 원본과 대형 모델 파일은 승인된 저장소에 두고 Notion에는 메타데이터와 링크를 관리한다.</p>
+</section>
+<section class="unit" id="part-6"><h2>Part 6. 실제 프로젝트 개발 관리 방식</h2>
+<h3 id="topic-6-1">6-1. 강의자의 진행양식</h3>
+<p>실제 참고 문서: <a href="https://app.notion.com/p/434d062130a9808bb583fe2671123479">진행양식</a><br />Notion은 프로젝트 기준 문서, ChatGPT는 기획·설계 파트너, Codex는 조사·구현·검증 담당, 사람은 최종 의사결정자다.</p>
+<figure class="notion-illustration ">
+<figcaption>프로젝트 참여자와 도구의 역할</figcaption>
+<ul class="illustration-cards"><li><strong>사람</strong><span>요구사항과 변경 범위를 검토하고 승인</span></li><li><strong>ChatGPT</strong><span>아이디어를 정리하고 설계 대안을 비교</span></li><li><strong>Notion</strong><span>승인 명세, 결정 사항, 작업 상태를 기록</span></li><li><strong>Codex</strong><span>명세와 코드를 확인하고 구현·테스트 결과를 보고</span></li></ul>
+</figure>
+<h3 id="topic-6-2">6-2. 전체 프로젝트 흐름</h3>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>주요 산출물</th>
+<th>활용 도구</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>초기 아이디어</td>
+<td>문제, 대상, 프로젝트 개요</td>
+<td>GPT, Notion</td>
+</tr>
+<tr>
+<td>시장조사 및 기획</td>
+<td>경쟁 분석, PRD, MVP, 기능 명세</td>
+<td>GPT, Last30Days, Notion</td>
+</tr>
+<tr>
+<td>사용자·기술 설계</td>
+<td>UI/Logic Flow, 아키텍처, ERD, API</td>
+<td>GPT, <a href="http://Draw.io">Draw.io</a>, DBML</td>
+</tr>
+<tr>
+<td>디자인 및 승인</td>
+<td>시안, 디자인 시스템, <a href="http://DESIGN.md">DESIGN.md</a></td>
+<td>Refero Styles, Hallmark, UI/UX Pro Max</td>
+</tr>
+<tr>
+<td>개발 전달</td>
+<td>승인 문서, 작업 범위, 인수 조건</td>
+<td>Notion, Codex, <a href="http://AGENTS.md">AGENTS.md</a></td>
+</tr>
+<tr>
+<td>구현 및 검토</td>
+<td>기능 구현, 변경 기록, 검수</td>
+<td>Codex, Superpowers, Impeccable</td>
+</tr>
+<tr>
+<td>QA 및 배포</td>
+<td>테스트, 리뷰, 릴리즈</td>
+<td>Codex, GitHub</td>
+</tr>
+<tr>
+<td>운영 및 개선</td>
+<td>지표, 피드백, 개선 계획</td>
+<td>Notion, GPT, Codex</td>
+</tr>
+</tbody></table>
+<p>구조도: 아이디어 → GPT 논의 → Notion 기록 → 조사 → GPT 재검토 → 기획·설계·디자인 승인 → Codex 구현 → 테스트 → Notion 결과 기록 → 개선.<br />모든 도구를 매번 사용할 필요는 없다. 프로젝트 규모와 필요에 따라 단계를 생략한다.</p>
+<figure class="notion-flow"><figcaption id="development-flow">프로젝트 개발 흐름</figcaption><svg role="img" aria-labelledby="development-flow" aria-describedby="development-flow-detail" viewBox="0 0 320 676" width="320" height="676"><desc id="development-flow-detail">아이디어 → GPT 논의. GPT 논의 → Notion 기록. Notion 기록 → 조사. 조사 → GPT 재검토. GPT 재검토 → 기획·설계·디자인 승인. 기획·설계·디자인 승인 → Codex 구현. Codex 구현 → 테스트. 테스트 → Notion 결과 기록. Notion 결과 기록 → 개선</desc><defs><marker id="development-flow-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7"/></marker></defs><path d="M160 52 V74" marker-end="url(#development-flow-arrow)"/><path d="M160 118 V140" marker-end="url(#development-flow-arrow)"/><path d="M160 184 V206" marker-end="url(#development-flow-arrow)"/><path d="M160 250 V272" marker-end="url(#development-flow-arrow)"/><path d="M160 316 V338" marker-end="url(#development-flow-arrow)"/><path d="M160 382 V404" marker-end="url(#development-flow-arrow)"/><path d="M160 448 V470" marker-end="url(#development-flow-arrow)"/><path d="M160 514 V536" marker-end="url(#development-flow-arrow)"/><path d="M160 580 V602" marker-end="url(#development-flow-arrow)"/><g class="node tone-0"><rect x="36" y="12" width="248" height="40" rx="8"/><text x="160" y="32" text-anchor="middle" dominant-baseline="central">아이디어</text></g><g class="node tone-1"><rect x="36" y="78" width="248" height="40" rx="8"/><text x="160" y="98" text-anchor="middle" dominant-baseline="central">GPT 논의</text></g><g class="node tone-2"><rect x="36" y="144" width="248" height="40" rx="8"/><text x="160" y="164" text-anchor="middle" dominant-baseline="central">Notion 기록</text></g><g class="node tone-0"><rect x="36" y="210" width="248" height="40" rx="8"/><text x="160" y="230" text-anchor="middle" dominant-baseline="central">조사</text></g><g class="node tone-1"><rect x="36" y="276" width="248" height="40" rx="8"/><text x="160" y="296" text-anchor="middle" dominant-baseline="central">GPT 재검토</text></g><g class="node tone-2"><rect x="36" y="342" width="248" height="40" rx="8"/><text x="160" y="362" text-anchor="middle" dominant-baseline="central">기획·설계·디자인 승인</text></g><g class="node tone-0"><rect x="36" y="408" width="248" height="40" rx="8"/><text x="160" y="428" text-anchor="middle" dominant-baseline="central">Codex 구현</text></g><g class="node tone-1"><rect x="36" y="474" width="248" height="40" rx="8"/><text x="160" y="494" text-anchor="middle" dominant-baseline="central">테스트</text></g><g class="node tone-2"><rect x="36" y="540" width="248" height="40" rx="8"/><text x="160" y="560" text-anchor="middle" dominant-baseline="central">Notion 결과 기록</text></g><g class="node tone-0"><rect x="36" y="606" width="248" height="40" rx="8"/><text x="160" y="626" text-anchor="middle" dominant-baseline="central">개선</text></g></svg></figure><h3 id="topic-6-3">6-3. 프로젝트 홈 구조</h3>
+<p>프로젝트 개요(서비스명, 한 줄 소개, 핵심 사용자, 해결할 문제, 목표 지표, GitHub, 서비스 URL) → 전체 진행 흐름 → 작업 트래커 → 주요 문서 및 프롬프트 → 도구 안내.<br />실제 작업 트래커: <a href="https://app.notion.com/p/436d062130a98127812af498144d06c2">작업 트래커</a><br />각 작업은 독립 페이지로 관리하고 필요한 프롬프트는 토글에 보관한다. 기획·설계는 승인 후 완료, 개발은 실제 검증 후 완료, 불필요한 단계는 보류하고 이유를 기록한다.</p>
+<figure class="notion-flow"><figcaption id="project-home">프로젝트 홈의 읽는 순서</figcaption><svg role="img" aria-labelledby="project-home" aria-describedby="project-home-detail" viewBox="0 0 320 346" width="320" height="346"><desc id="project-home-detail">프로젝트 개요 → 전체 진행 흐름. 전체 진행 흐름 → 작업 트래커. 작업 트래커 → 주요 문서 및 프롬프트. 주요 문서 및 프롬프트 → 도구 안내</desc><defs><marker id="project-home-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7"/></marker></defs><path d="M160 52 V74" marker-end="url(#project-home-arrow)"/><path d="M160 118 V140" marker-end="url(#project-home-arrow)"/><path d="M160 184 V206" marker-end="url(#project-home-arrow)"/><path d="M160 250 V272" marker-end="url(#project-home-arrow)"/><g class="node tone-0"><rect x="36" y="12" width="248" height="40" rx="8"/><text x="160" y="32" text-anchor="middle" dominant-baseline="central">프로젝트 개요</text></g><g class="node tone-1"><rect x="36" y="78" width="248" height="40" rx="8"/><text x="160" y="98" text-anchor="middle" dominant-baseline="central">전체 진행 흐름</text></g><g class="node tone-2"><rect x="36" y="144" width="248" height="40" rx="8"/><text x="160" y="164" text-anchor="middle" dominant-baseline="central">작업 트래커</text></g><g class="node tone-0"><rect x="36" y="210" width="248" height="40" rx="8"/><text x="160" y="230" text-anchor="middle" dominant-baseline="central">주요 문서 및 프롬프트</text></g><g class="node tone-1"><rect x="36" y="276" width="248" height="40" rx="8"/><text x="160" y="296" text-anchor="middle" dominant-baseline="central">도구 안내</text></g></svg></figure><h3 id="topic-6-4">6-4. 문서별 작성 내용</h3>
+<table>
+<thead>
+<tr>
+<th>문서</th>
+<th>포함할 정보</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>초기 기획</td>
+<td>문제, 사용자, 가치, 가설</td>
+</tr>
+<tr>
+<td>PRD</td>
+<td>목표, 범위, 요구사항, 지표</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>핵심 기능, 제외 범위</td>
+</tr>
+<tr>
+<td>기능 명세</td>
+<td>입력, 처리, 출력, 예외, 완료 조건</td>
+</tr>
+<tr>
+<td>UI Flow</td>
+<td>화면 이동과 사용자 행동</td>
+</tr>
+<tr>
+<td>Logic Flow</td>
+<td>조건과 처리 흐름</td>
+</tr>
+<tr>
+<td>아키텍처</td>
+<td>프론트, 백엔드, DB, AI, 배포</td>
+</tr>
+<tr>
+<td>데이터 모델</td>
+<td>필드, 타입, 관계, 제약</td>
+</tr>
+<tr>
+<td>API 명세</td>
+<td>경로, 메서드, 요청, 응답, 오류</td>
+</tr>
+<tr>
+<td>디자인</td>
+<td>레퍼런스, 시안, 디자인 규칙</td>
+</tr>
+<tr>
+<td>QA</td>
+<td>정상·예외·권한 테스트</td>
+</tr>
+<tr>
+<td>운영</td>
+<td>지표, 문제, 개선 우선순위</td>
+</tr>
+</tbody></table>
+<h3 id="topic-6-5">6-5. 다이어그램과 외부 산출물</h3>
+<p>코드 블록에서 Mermaid 언어를 선택해 간단한 흐름도를 표현할 수 있다.</p>
+<figure class="notion-flow"><figcaption id="input-validation">Mermaid 예시 · 입력 검증 분기</figcaption><svg role="img" aria-labelledby="input-validation" aria-describedby="input-validation-detail" viewBox="0 0 320 346" width="320" height="346"><desc id="input-validation-detail">사용자 입력 → 입력 검증. 입력 검증 → 정상 입력?. 정상 입력? → Yes · AI 분석. 정상 입력? → No · 오류 안내. Yes · AI 분석 → 결과 표시</desc><defs><marker id="input-validation-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7"/></marker></defs><path d="M160 52 V74" marker-end="url(#input-validation-arrow)"/><path d="M160 118 V140" marker-end="url(#input-validation-arrow)"/><path d="M160 184 V197 H80 V206" marker-end="url(#input-validation-arrow)"/><path d="M160 184 V197 H240 V206" marker-end="url(#input-validation-arrow)"/><path d="M80 250 V272" marker-end="url(#input-validation-arrow)"/><g class="node tone-0"><rect x="36" y="12" width="248" height="40" rx="8"/><text x="160" y="32" text-anchor="middle" dominant-baseline="central">사용자 입력</text></g><g class="node tone-1"><rect x="36" y="78" width="248" height="40" rx="8"/><text x="160" y="98" text-anchor="middle" dominant-baseline="central">입력 검증</text></g><g class="node tone-2"><rect x="36" y="144" width="248" height="40" rx="8"/><text x="160" y="164" text-anchor="middle" dominant-baseline="central">정상 입력?</text></g><g class="node tone-0"><rect x="6" y="210" width="148" height="40" rx="8"/><text x="80" y="230" text-anchor="middle" dominant-baseline="central">Yes · AI 분석</text></g><g class="node tone-1"><rect x="166" y="210" width="148" height="40" rx="8"/><text x="240" y="230" text-anchor="middle" dominant-baseline="central">No · 오류 안내</text></g><g class="node tone-2"><rect x="6" y="276" width="148" height="40" rx="8"/><text x="80" y="296" text-anchor="middle" dominant-baseline="central">결과 표시</text></g></svg></figure><pre><code class="language-mermaid">flowchart TD
+ A[사용자 입력] --&gt; B[입력 검증]
+ B --&gt; C{정상 입력?}
+ C --&gt;|Yes| D[AI 분석]
+ C --&gt;|No| E[오류 안내]
+ D --&gt; F[결과 표시]
+</code></pre>
+<p>편집 가능한 복잡한 설계는 <a href="http://Draw.io">Draw.io</a> 원본, ERD는 DBML과 <a href="http://dbdiagram.io">dbdiagram.io</a>를 사용한다. Notion에는 그림과 원본 링크, 설계 결정 사항을 함께 기록한다. 실제 코드는 GitHub에 관리한다.</p>
+</section>
+<section class="unit" id="part-7"><h2>Part 7. ChatGPT와 Notion 연동</h2>
+<h3 id="topic-7-1">7-1. 연동 개념</h3>
+<p>Notion AI는 Notion 내부의 AI 기능이다. ChatGPT의 Notion 연결은 외부 AI가 허용된 Notion 페이지를 검색하거나 읽고 지원되는 작업을 수행하는 방식이다. Notion API는 프로그램에서 데이터를 직접 처리할 때 사용하는 인터페이스이며 MCP는 AI 도구와 외부 시스템을 연결하는 표준이다. 기능과 권한은 서로 다르다.</p>
+<figure class="notion-illustration ">
+<figcaption>Notion을 사용하는 세 가지 경로</figcaption>
+<ul class="illustration-cards"><li><strong>Notion AI</strong><span>Notion 안에서 현재 문서를 요약하거나 초안을 편집</span></li><li><strong>ChatGPT 연결</strong><span>ChatGPT에서 접근이 허용된 Notion 페이지를 읽고 검토</span></li><li><strong>API · MCP</strong><span>프로그램은 API로, 연결을 지원하는 AI 도구는 MCP로 외부 기능에 접근</span></li></ul>
+</figure>
+<h3 id="topic-7-2">7-2. ChatGPT에서 연결하는 방법</h3>
+<p>ChatGPT의 앱/플러그인 설정 또는 대화에서 Notion을 찾아 연결한다. Notion 계정으로 인증하고 대상 워크스페이스와 허용 범위를 확인한다. 연결 후 특정 페이지 링크를 전달하여 읽기 테스트를 한다. 쓰기 기능은 실제 연결이 지원할 때만 사용한다. 메뉴 이름과 기능은 버전·계정·권한에 따라 달라질 수 있다.</p>
+<h3 id="topic-7-3">7-3. 실제 사용 방식</h3>
+<p>먼저 GPT와 대화하며 아이디어를 검토한다. 결정된 내용을 지정한 Notion 페이지에 기록한다. 이후 대화에서는 해당 페이지를 기준으로 수정하고 확정되지 않은 내용을 임의로 확정하지 않는다.</p>
+<p>요청문 예시:</p>
+<pre><code class="language-txt">[Notion 페이지 링크]만 읽어.
+현재 기획에서 논리적 문제와 누락된 조건을 찾아.
+확인된 사실과 가설을 구분하고 수정안을 먼저 제시해.
+내가 승인하기 전에는 페이지를 변경하지 마.
+</code></pre>
+<pre><code class="language-txt">승인한 수정 사항을 지정한 페이지에 반영해.
+관련 없는 페이지나 데이터베이스는 조회하지 마.
+기존에 내가 삭제한 내용은 복구하지 마.
+변경 대상만 수정하고 실제 수정 결과를 보고해.
+</code></pre>
+<figure class="notion-illustration illustration-flow">
+<figcaption>GPT 논의가 Notion 기록이 되는 과정</figcaption>
+<ol class="illustration-cards"><li><strong>검토</strong><span>GPT와 아이디어와 누락 조건을 논의</span></li><li><strong>승인</strong><span>사람이 확정할 내용과 남은 가설을 구분</span></li><li><strong>기록</strong><span>확정된 내용을 지정된 Notion 페이지에 반영</span></li></ol>
+</figure>
+<h3 id="topic-7-4">7-4. Notion AI 활용</h3>
+<p>문서 요약, 초안 작성, 번역, 문장 수정, 워크스페이스 검색 및 지원되는 자동화 등에 활용할 수 있다. 이용 가능 기능과 비용은 요금제에 따라 확인한다. AI가 만든 사실, 인용, 수치, 연구 결과는 원본과 대조한다.</p>
+</section>
+<section class="unit" id="part-8"><h2>Part 8. Codex와 Notion 연동 및 개발 전달</h2>
+<h3 id="topic-8-1">8-1. Notion MCP</h3>
+<p>공식 안내: <a href="https://developers.notion.com/docs/mcp">https://developers.notion.com/docs/mcp</a><br />Codex에서 지원되는 MCP 설정으로 Notion 서버를 등록하고 인증한다. 공식 원격 서버 주소 및 설치 방식은 현재 문서를 우선한다. 연결이 성공하면 지정한 페이지 읽기부터 검증한다. 계정의 페이지 권한과 MCP 도구 권한이 모두 필요하다. ChatGPT에 연결했다고 Codex까지 자동으로 연결되는 것은 아니다.</p>
+<h3 id="topic-8-2">8-2. 연결되지 않은 경우</h3>
+<p>Notion 페이지를 Markdown으로 내보내거나 필요한 내용을 복사해 프로젝트의 docs/<a href="http://requirements.md">requirements.md</a> 등에 저장한다. <a href="http://DESIGN.md">DESIGN.md</a>, API 명세, DBML, <a href="http://AGENTS.md">AGENTS.md</a>를 함께 전달한다. 변경 시 Notion과 저장소 문서가 서로 달라지지 않도록 기준 버전과 변경 기록을 관리한다.</p>
+<h3 id="topic-8-3">8-3. 개발 전달 프롬프트</h3>
+<pre><code class="language-txt">지정한 Notion 작업 페이지와 관련 승인 문서만 읽어.
+현재 저장소 구조와 구현 상태를 확인해.
+기획, 디자인, API 계약을 임의로 바꾸지 마.
+구현 계획과 테스트 계획을 먼저 제시해.
+승인 후 해당 작업만 구현하고 테스트 결과, 변경 파일,
+미해결 사항을 보고해.
+Notion 완료 상태는 실제 인수 조건 충족 후 변경해.
+</code></pre>
+<figure class="notion-illustration illustration-flow">
+<figcaption>승인된 명세를 Codex에 전달하는 흐름</figcaption>
+<ol class="illustration-cards"><li><strong>기준 문서</strong><span>지정 작업 페이지와 승인된 디자인·API 명세</span></li><li><strong>범위 확인</strong><span>저장소 현황을 확인하고 변경·테스트 계획을 제안</span></li><li><strong>승인 후 구현</strong><span>해당 작업을 구현하고 테스트</span></li><li><strong>결과 확인</strong><span>테스트 결과·변경 파일·미해결 사항을 보고</span></li></ol>
+</figure>
+<h3 id="topic-8-4">8-4. AI 사용량과 작업 범위 관리</h3>
+<p>전체 워크스페이스 대신 특정 페이지 URL을 전달한다. 필요한 하위 문서만 지정한다. 한 번 읽은 자료는 변경 여부 확인이 필요하지 않으면 반복 조회하지 않는다. 간단한 변경은 해당 문단만 수정한다. 기획 대화와 실제 코드 구현을 구분하고 승인된 명세를 전달한다. 불필요한 도구 호출과 대량 문서 읽기는 비용과 지연을 늘릴 수 있다.</p>
+</section>
+<section class="unit" id="part-9"><h2>Part 9. 공유, 권한, 협업과 보안</h2>
+<h3 id="topic-9-1">9-1. 공유와 협업</h3>
+<p>Share 메뉴에서 사용자 또는 게스트를 초대하고 필요한 권한을 지정한다. 보기, 댓글, 편집, 전체 접근 권한의 차이를 확인한다. 공개 웹 게시와 특정 사용자 초대는 다르다. 상위 페이지의 권한이 하위 페이지에 영향을 줄 수 있으므로 실제 접근 범위를 확인한다. 댓글, 멘션, 결정 기록을 활용한다.</p>
+<figure class="notion-illustration illustration-screen">
+<figcaption><span class="illustration-label">예시 UI</span> 공유 대상에 따라 부여하는 권한</figcaption>
+<ul class="illustration-cards"><li><strong>외부 검토자 · 보기</strong><span>지정된 문서를 열람</span></li><li><strong>팀 검토자 · 댓글</strong><span>본문을 바꾸지 않고 의견을 남김</span></li><li><strong>문서 담당자 · 편집</strong><span>업무에 필요한 본문과 속성을 수정</span></li></ul>
+</figure>
+<h3 id="topic-9-2">9-2. 문서 관리와 백업</h3>
+<p>페이지 메뉴에서 지원되는 Markdown/CSV, HTML, PDF 내보내기를 선택한다. 하위 페이지 포함 여부와 첨부 파일을 확인한다. 데이터베이스 CSV는 관계, 수식, 보기 등 모든 설정을 완전히 복원하는 백업이 아니다. 중요한 문서는 별도 백업을 관리한다. 페이지 잠금은 실수 방지 수단이며 보안 권한과 동일하지 않다.</p>
+<h3 id="topic-9-3">9-3. AI 연결 보안</h3>
+<p>API 키, 비밀번호, 개인 식별 정보, 미공개 연구 데이터는 불필요하게 Notion이나 AI에 전달하지 않는다. 최소 권한을 적용하고 외부 공유와 연결 앱의 접근 범위를 확인한다. 데이터 삭제, 대량 수정, 공개 게시, 실제 배포는 승인 후 수행한다. Notion은 문서·업무 관리 도구이며 서비스의 운영 DB나 비밀 관리 시스템을 대신하지 않는다.</p>
+<figure class="notion-illustration ">
+<figcaption>AI 연결을 설정하기 전에 확인하는 범위</figcaption>
+<ul class="illustration-cards"><li><strong>문서 범위</strong><span>작업에 필요한 페이지와 관련 자료만 지정</span></li><li><strong>연결 권한</strong><span>필요한 읽기·쓰기 권한과 외부 공유 범위를 확인</span></li><li><strong>민감 정보</strong><span>비밀 값과 미공개 데이터는 승인된 위치에서 관리</span></li></ul>
+</figure>
+</section>
+<section class="unit" id="part-10"><h2>Part 10. 핵심 정리와 실제 활용 기준</h2>
+<table>
+<thead>
+<tr>
+<th>상황</th>
+<th>적절한 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>간단한 설명</td>
+<td>일반 페이지</td>
+</tr>
+<tr>
+<td>반복되는 기록</td>
+<td>데이터베이스</td>
+</tr>
+<tr>
+<td>같은 데이터의 다른 화면</td>
+<td>연결된 보기</td>
+</tr>
+<tr>
+<td>서로 다른 대상 연결</td>
+<td>Relation</td>
+</tr>
+<tr>
+<td>연결된 데이터 집계</td>
+<td>Rollup</td>
+</tr>
+<tr>
+<td>조건 및 수치 계산</td>
+<td>Formula</td>
+</tr>
+<tr>
+<td>반복 문서 작성</td>
+<td>템플릿</td>
+</tr>
+<tr>
+<td>반복 행동</td>
+<td>버튼·자동화</td>
+</tr>
+<tr>
+<td>기획 및 문서 검토</td>
+<td>ChatGPT + Notion</td>
+</tr>
+<tr>
+<td>실제 구현 및 검증</td>
+<td>Codex + 승인 문서</td>
+</tr>
+<tr>
+<td>코드와 버전 관리</td>
+<td>GitHub</td>
+</tr>
+</tbody></table>
+<p>최종 기준: 문서의 위치가 명확하고, 필요한 업무만 표시되며, 결정 사항과 실제 진행 상태를 구분할 수 있어야 한다. AI가 읽을 수 있는 명세와 사람이 검토할 수 있는 구조를 동시에 유지한다.</p>
+<figure class="notion-illustration ">
+<figcaption>업무 상황에서 바로 찾는 기능</figcaption>
+<ul class="illustration-cards"><li><strong>반복되는 기록을 저장</strong><span>데이터베이스</span></li><li><strong>한 원본을 다른 화면에 표시</strong><span>연결된 보기</span></li><li><strong>프로젝트와 작업을 연결</strong><span>Relation</span></li><li><strong>연결된 작업의 완료율을 집계</strong><span>Rollup</span></li></ul>
+</figure>
+</section>
+<section class="unit" id="source-appendix"><h2>HTML 강의자료 제작 요청문</h2>
+
+<p>참고: 기능과 연결 메뉴의 최신 화면, 요금제별 제한은 실제 강의 시 공식 문서(<a href="https://www.notion.com/help">Notion 공식 도움말</a>)과 계정 화면에서 확인한다.</p>
+</details></section>
+</article>
+</div>
+</main>
+<footer><div class="wrap"><a href="../index.html">강의 홈</a><a href="https://app.notion.com/p/445d062130a9812fb950f5f05bb068be">Notion 원문</a><a href="#main">맨 위로 ↑</a></div></footer>
+</body>
+</html>

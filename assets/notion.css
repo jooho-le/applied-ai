@@ -1,0 +1,272 @@
+.notion-lesson .outline nav {
+  max-height: calc(100dvh - 115px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.notion-lesson .outline details {
+  margin: 0 0 .45rem .75rem;
+  font-size: .85rem;
+}
+
+.notion-lesson summary {
+  cursor: pointer;
+}
+
+.notion-lesson .outline details a {
+  display: block;
+}
+
+.notion-lesson [id] {
+  scroll-margin-top: 85px;
+}
+
+.notion-lesson .lesson {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.notion-lesson .reading pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.notion-lesson .table-wrap table {
+  min-width: 0;
+}
+
+.notion-lesson .table-wrap th,
+.notion-lesson .table-wrap td {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.notion-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  margin-block: 1.25rem;
+}
+
+.notion-example,
+.notion-flow {
+  margin: 1.25rem 0;
+  padding: clamp(.75rem, 2vw, 1.25rem);
+  border: 1px solid #cdd9eb;
+  border-radius: .85rem;
+  background: #f6f9ff;
+}
+
+.notion-visual-grid .notion-example {
+  min-width: 0;
+  margin: 0;
+}
+
+.notion-example figcaption,
+.notion-flow figcaption {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #213a64;
+}
+
+.notion-example figcaption span {
+  display: inline-block;
+  margin-right: .3rem;
+  padding: .05rem .45rem;
+  border-radius: .3rem;
+  background: #e1eaff;
+  color: #243d6c;
+}
+
+.notion-example .table-wrap {
+  margin-block: .75rem;
+}
+
+.notion-example tbody th {
+  background: #f4f7fc;
+}
+
+.notion-example p {
+  margin-bottom: 0;
+}
+
+.notion-flow svg {
+  display: block;
+  width: min(100%, 25rem);
+  height: auto;
+  margin: .75rem auto 0;
+}
+
+.notion-flow path {
+  fill: none;
+  stroke: #4a678e;
+  stroke-width: 1.8;
+}
+
+.notion-flow polygon {
+  fill: #4a678e;
+}
+
+.notion-flow rect {
+  fill: #e9f0ff;
+  stroke: #809bc9;
+}
+
+.notion-flow .tone-1 rect {
+  fill: #e5f6ef;
+  stroke: #659e87;
+}
+
+.notion-flow .tone-2 rect {
+  fill: #fff0d7;
+  stroke: #ba945c;
+}
+
+.notion-flow text {
+  fill: #152d4f;
+  font: 600 14px system-ui, sans-serif;
+}
+
+@media (max-width: 800px) {
+  .notion-lesson .outline nav {
+    display: grid;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .notion-lesson .table-wrap th,
+  .notion-lesson .table-wrap td {
+    padding-inline: .35rem;
+  }
+}
+
+.notion-illustration {
+  margin: 1.4rem 0 1.8rem;
+  padding: clamp(.75rem, 2.5vw, 1.5rem);
+  border: 1px solid #c6d3e8;
+  border-radius: .9rem;
+  background: #f4f7fd;
+  color: #213a64;
+}
+
+.notion-illustration figcaption {
+  margin-bottom: .8rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.illustration-label {
+  display: inline-block;
+  margin-right: .25rem;
+  padding: 0 .45rem;
+  border-radius: .3rem;
+  background: #e1eaff;
+}
+
+.notion-lesson .unit .illustration-cards,
+.illustration-workspace,
+.illustration-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.illustration-cards > li,
+.illustration-workspace > div,
+.illustration-board > div {
+  min-width: 0;
+  padding: .75rem;
+  border: 1px solid #c9d8ef;
+  border-radius: .6rem;
+  background: #fff;
+}
+
+.illustration-cards > li:nth-child(3n + 2),
+.illustration-board > div:nth-child(2) {
+  background: #fff3db;
+  border-color: #dfc396;
+}
+
+.illustration-cards > li:nth-child(3n),
+.illustration-board > div:nth-child(3) {
+  background: #e9f6ee;
+  border-color: #b5d5c1;
+}
+
+.illustration-cards strong,
+.illustration-cards span {
+  display: block;
+}
+
+.illustration-cards span,
+.illustration-page span {
+  color: #32445f;
+  font-size: .95rem;
+  line-height: 1.5;
+}
+
+.notion-lesson .unit .illustration-flow .illustration-cards {
+  grid-template-columns: 1fr;
+  gap: 1.55rem;
+}
+
+.illustration-flow li {
+  position: relative;
+}
+
+.illustration-flow li + li::before {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  color: #314e78;
+  content: "↓";
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.illustration-workspace {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.illustration-workspace .illustration-sidebar {
+  background: #e9effa;
+}
+
+.illustration-page p {
+  margin: .4rem 0 0;
+}
+
+.illustration-page .illustration-callout {
+  padding: .4rem;
+  border-left: 3px solid #99703a;
+  background: #fff3db;
+}
+
+.illustration-board ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+.illustration-board li {
+  margin-top: .45rem;
+  padding: .3rem .45rem;
+  border: 1px solid #d0daea;
+  border-radius: .35rem;
+  background: #fff;
+}
+
+.illustration-tree > strong {
+  display: block;
+  margin-bottom: .6rem;
+}
+
+@media (max-width: 480px) {
+  .illustration-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
